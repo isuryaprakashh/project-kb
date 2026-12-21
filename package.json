@@ -1,0 +1,29 @@
+{
+  "name": "krikbuzz-live",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Real-time cricket match centre: live scoreboard, ball-by-ball feed, predictions, fan chat and grounded AI.",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c cyan,magenta \"npm:dev -w @krikbuzz/server\" \"npm:dev -w @krikbuzz/web\"",
+    "build": "npm run build -w @krikbuzz/web && npm run build -w @krikbuzz/server",
+    "start": "npm run start -w @krikbuzz/server",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:generate": "npm run db:generate -w @krikbuzz/server",
+    "db:migrate": "npm run db:migrate -w @krikbuzz/server"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

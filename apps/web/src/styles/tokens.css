@@ -1,0 +1,46 @@
+/* Floodlight: the Krikbuzz Live visual language (see the design canvas). */
+:root {
+  --night: #0a0f1e;
+  --night-2: #141b2e;
+  --night-3: #1c2540;
+  --night-line: #222b44;
+  --night-muted: #9aa4bf;
+
+  --lime: #c8f135;
+  --lime-ink: #2e3a10;
+  --lime-text-on-light: #3f6b00;
+  --live-red: #d92d20;
+
+  --ground: #f3f5f9;
+  --card: #ffffff;
+  --line: #e3e7ef;
+  --line-soft: #eef1f6;
+  --ink: #0a0f1e;
+  --ink-2: #535c75;
+  --ink-3: #69728a;
+
+  --ball-four: #2e62ff;
+  --ball-six: #c8f135;
+  --ball-wicket: #d92d20;
+  --ball-extra-bg: #ffe7b8;
+  --ball-extra-ink: #7a4b00;
+  --ball-dot: #e9ecf3;
+
+  --danger-bg: #fdecea;
+  --danger-ink: #a3201a;
+  --warn-bg: #ffe7b8;
+  --warn-ink: #5c3900;
+
+  --font-display: 'Barlow Condensed', system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+
+  --tabbar-h: 78px;
+  --radius-card: 16px;
+  --radius-control: 12px;
+  --radius-pill: 9999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+}

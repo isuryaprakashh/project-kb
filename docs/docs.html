@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krikbuzz Live — Developer Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A0F1E;--lime:#C8F135;--page:#F3F5F9;--card:#fff;--line:#E3E7EF;--ink:#141A2B;--muted:#4A5468;--code-bg:#0F1629;--code-ink:#E6EAF5;--get:#0B6B3A;--post:#7A3E00;--ws:#1D3FA8;--danger:#A61B1B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:.01em}
+h1{font-size:2.6rem;color:#fff}
+h2{font-size:2rem;padding-top:.4em;border-top:4px solid var(--lime);display:inline-block;margin-top:0}
+h3{font-size:1.35rem}
+h4{font-size:1.05rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:1.2em 0 .4em}
+a{color:#1D3FA8}
+a:focus-visible,summary:focus-visible{outline:3px solid #1D3FA8;outline-offset:2px}
+.layout{display:grid;grid-template-columns:0 minmax(0,1fr);min-height:100vh;transition:grid-template-columns .2s}
+.layout.nav-open{grid-template-columns:260px minmax(0,1fr)}
+nav.toc{background:var(--navy);color:#C9D1E6;position:sticky;top:0;height:100vh;overflow:auto;padding:76px 20px 24px}
+.layout:not(.nav-open) nav.toc{visibility:hidden;padding:0;overflow:hidden}
+.menu-btn{position:fixed;top:14px;left:14px;z-index:50;width:44px;height:44px;border:0;border-radius:10px;background:var(--lime);color:var(--navy);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 14px rgba(10,15,30,.25)}
+.menu-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.backdrop{display:none}
+@media (min-width:861px){.layout:not(.nav-open) main{padding-left:84px}.layout:not(.nav-open) header.top{margin-left:-84px}}
+nav.toc .brand{font:700 1.6rem "Barlow Condensed",sans-serif;color:#fff;letter-spacing:.04em}
+nav.toc .brand span{color:var(--lime)}
+nav.toc p{font-size:.8rem;margin:.2em 0 1.2em;color:#9AA6C4}
+nav.toc ol{list-style:none;padding:0;margin:0}
+nav.toc a{display:block;color:#DCE2F2;text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.92rem}
+nav.toc a:hover,nav.toc a:focus-visible{background:#1A2342;color:var(--lime);outline-offset:0}
+nav.toc ol ol{padding-left:12px}
+nav.toc ol ol a{font-size:.84rem;color:#B5BFDA}
+main{padding:0 48px 80px;max-width:1040px;min-width:0}
+header.top{background:var(--navy);margin:0 -48px 32px;padding:40px 48px 40px 84px;border-bottom:4px solid var(--lime)}
+header.top p{color:#C9D1E6;margin:.4em 0 0;max-width:60ch}
+section{margin-top:48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:16px 0}
+.card>:first-child{margin-top:0}.card>:last-child{margin-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--card)}
+.tw{border:1px solid var(--line);border-radius:8px;margin:10px 0}
+.tw table{width:100%}
+.tw table{margin:0}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+thead th{background:#E9EDF5;font-weight:600}
+tbody th{font-weight:600}
+tr:last-child>*{border-bottom:0}
+code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;font-size:.86rem}
+:not(pre)>code{background:#E9EDF5;padding:1px 5px;border-radius:4px;color:#0A0F1E;overflow-wrap:anywhere}
+pre{background:var(--code-bg);color:var(--code-ink);padding:14px 16px;border-radius:8px;margin:10px 0;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.badge{display:inline-block;font:700 .78rem/1 ui-monospace,Consolas,monospace;padding:5px 8px;border-radius:5px;color:#fff;margin-right:8px;vertical-align:middle}
+.badge.get{background:var(--get)}.badge.get::before{content:"◀ "}
+.badge.post{background:var(--post)}.badge.post::before{content:"▶ "}
+.badge.ws{background:var(--ws)}.badge.ws::before{content:"⇄ "}
+.ep h3{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-family:ui-monospace,Consolas,monospace;font-size:1.05rem;font-weight:600;letter-spacing:0}
+.auth{margin-left:auto;font:600 .8rem Inter,sans-serif;padding:3px 9px;border-radius:99px;border:1.5px solid var(--navy);color:var(--navy);background:#fff}
+.auth.admin{background:var(--navy);color:var(--lime)}
+.status{font:600 .8rem ui-monospace,Consolas,monospace;padding:2px 7px;border-radius:4px;background:#E9EDF5;white-space:nowrap}
+.pill{font:600 .78rem Inter,sans-serif;padding:2px 9px;border-radius:99px;white-space:nowrap;border:1.5px solid}
+.pill.built{background:#E5F7D0;color:#2A5A00;border-color:#2A5A00}
+.pill.planned{background:#FFF1D6;color:#7A4A00;border-color:#7A4A00}
+.pill.partial{background:#E4EAFB;color:#1D3FA8;border-color:#1D3FA8}
+.note{border-left:4px solid var(--lime);background:#F8FCE8;padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.fig{margin:16px 0}
+.fig-scroll{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.fig-expand{display:block;margin:8px 0 0 auto;font:600 .78rem Inter,sans-serif;padding:6px 12px;border-radius:99px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer}
+.fig-expand:focus-visible{outline:3px solid #1D3FA8;outline-offset:2px}
+dialog.fig-dialog{border:0;border-radius:12px;padding:0;width:min(96vw,1200px);max-height:92vh;overflow:auto}
+dialog.fig-dialog::backdrop{background:rgba(10,15,30,.7)}
+.fig-dialog .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:var(--navy);color:#fff;font:600 .9rem Inter,sans-serif}
+.fig-dialog .bar button{font:600 .85rem Inter,sans-serif;padding:6px 12px;border-radius:99px;border:0;background:var(--lime);color:var(--navy);cursor:pointer}
+.fig-dialog .body{padding:12px;overflow:auto}
+.fig-dialog svg{display:block;height:auto}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
+svg.sv{display:block;width:100%;height:auto;font-family:Inter,system-ui,sans-serif}
+svg.sv text{font-size:13px;font-family:Inter,system-ui,sans-serif}
+.sv .b-navy{fill:#0A0F1E}.sv .b-white{fill:#fff;stroke:#0A0F1E;stroke-width:1.5}.sv .b-lime{fill:#C8F135;stroke:#0A0F1E;stroke-width:1.5}
+.sv .b-dash{fill:#F3F5F9;stroke:#4A5468;stroke-width:1.5;stroke-dasharray:6 4}.sv .b-err{fill:#FDECEC;stroke:#D92D20;stroke-width:1.5;stroke-dasharray:6 4}
+.sv .b-note{fill:#F8FCE8;stroke:#C8F135;stroke-width:2}
+.sv .txn{fill:#F3F5F9;stroke:#0A0F1E;stroke-width:1.5}.sv .frame{fill:none;stroke:#9AA6C4;stroke-width:1.2}.sv .frame-tag{fill:#E3E7EF}
+.sv .t-d{fill:#0A0F1E}.sv .t-m{fill:#4A5468}.sv .t-w{fill:#DCE2F2}.sv .t-hl{fill:#C8F135;font-weight:600;font-size:14px}.sv .t-h{fill:#0A0F1E;font-weight:600;font-size:14px}
+.sv .t-err{fill:#A61B1B;font-weight:600}.sv .t-errs{fill:#7A1212}.sv .t-tag,.sv .t-tag2{fill:#0A0F1E;font-weight:600;font-size:12px}
+.sv .ln{stroke:#0A0F1E;stroke-width:1.6;fill:none}.sv .ln-d{stroke:#4A5468;stroke-dasharray:6 4}.sv .ln-e{stroke:#D92D20;stroke-dasharray:6 4}.sv .ln-g{stroke:#4A5468;stroke-dasharray:6 4}
+.sv .ln-d2{stroke:#9AA6C4;stroke-dasharray:5 4}.sv .life{stroke:#9AA6C4;stroke-dasharray:3 4}.sv .bar{fill:#C8F135;stroke:#0A0F1E}
+.erd{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:14px 0}
+.ent{background:#fff;border:2px solid var(--navy);border-radius:8px;overflow:hidden;font-size:.84rem}
+.ent h4{margin:0;background:var(--navy);color:var(--lime);padding:6px 10px;text-transform:none;letter-spacing:.03em;font-size:1.05rem}
+.ent ul{list-style:none;margin:0;padding:8px 10px;color:var(--ink)}
+.ent li{font-family:ui-monospace,Consolas,monospace;font-size:.78rem}
+.ent li.fk{color:#1D3FA8}
+.legend{font-size:.85rem;color:var(--muted)}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600}
+footer{margin-top:60px;color:var(--muted);font-size:.85rem}
+@media (max-width:860px){
+ /* Phone and tablet: the sidebar becomes a slide-in drawer over the page. */
+ .layout,.layout.nav-open{grid-template-columns:minmax(0,1fr)}
+ nav.toc,.layout:not(.nav-open) nav.toc{position:fixed;top:0;left:0;bottom:0;width:min(300px,85vw);height:100vh;z-index:40;padding:76px 20px 24px;overflow:auto;transform:translateX(-100%);transition:transform .2s;visibility:hidden}
+ .layout.nav-open nav.toc{transform:none;visibility:visible}
+ .layout.nav-open .backdrop{display:block;position:fixed;inset:0;z-index:35;background:rgba(10,15,30,.55)}
+ main{padding:0 16px 60px}
+ header.top{margin:0 -16px 24px;padding:24px 16px 24px 72px}
+ h1{font-size:2.1rem}
+ .auth{margin-left:0}
+}
+@media (max-width:640px){
+ /* Narrow screens: each table row becomes a small card of "column: value" lines. */
+ table.stack,table.stack tbody,table.stack tr{display:block;width:100%}
+ table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ table.stack tr{border-bottom:1px solid var(--line);padding:6px 0}
+ table.stack tr:last-child{border-bottom:0}
+ table.stack td,table.stack tbody th{display:grid;grid-template-columns:minmax(76px,34%) minmax(0,1fr);gap:10px;border:0;padding:4px 12px}
+ table.stack [data-label]::before{content:attr(data-label);font:600 .78rem Inter,sans-serif;color:var(--muted);padding-top:2px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.layout,nav.toc{transition:none!important}}
+</style>
+</head>
+<body>
+<button class="menu-btn" id="menu-btn" type="button" aria-controls="toc" aria-expanded="true" aria-label="Contents menu">
+  <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+<div class="layout nav-open">
+<nav class="toc" id="toc" aria-label="Table of contents">
+  <div class="brand">KRIK<span>BUZZ</span> LIVE</div>
+  <p>Developer reference · server and web app</p>
+  <ol>
+    <li><a href="#overview">1. Overview</a></li>
+    <li><a href="#schema">2. Schema</a>
+      <ol><li><a href="#conventions">Conventions</a></li><li><a href="#erd">Relationships</a></li><li><a href="#tables">Tables</a></li></ol></li>
+    <li><a href="#endpoints">3. Endpoints</a>
+      <ol><li><a href="#errors">Errors &amp; 429</a></li><li><a href="#ep-health">health</a></li><li><a href="#ep-signup">signup</a></li><li><a href="#ep-login">login</a></li><li><a href="#ep-me">me</a></li><li><a href="#ep-matches">matches</a></li><li><a href="#ep-detail">match detail</a></li><li><a href="#ep-balls">balls</a></li><li><a href="#ep-predict">predict</a></li><li><a href="#ep-mine">my predictions</a></li><li><a href="#ep-leaderboard">leaderboard</a></li><li><a href="#ep-chat-get">chat history</a></li><li><a href="#ep-chat-post">send chat</a></li><li><a href="#ep-ask">ask</a></li><li><a href="#ep-summaries">summaries</a></li><li><a href="#ep-push">push</a></li><li><a href="#ep-simulate-get">simulator status</a></li><li><a href="#ep-simulate">simulate</a></li><li><a href="#ep-ws">/ws</a></li></ol></li>
+    <li><a href="#flow">4. Request flow</a>
+      <ol><li><a href="#realtime">Realtime</a></li><li><a href="#ask-flow">Ask the match</a></li><li><a href="#commentary-flow">AI commentary</a></li><li><a href="#scale-out">Two instances</a></li></ol></li>
+    <li><a href="#shared">5. Shared logic</a></li>
+    <li><a href="#config">6. Configuration</a></li>
+    <li><a href="#testing">7. Testing</a></li>
+    <li><a href="#status">8. Feature status</a></li>
+    <li><a href="#web">9. Web app</a></li>
+  </ol>
+</nav>
+<div class="backdrop" id="backdrop" hidden></div>
+
+<main>
+<header class="top">
+  <h1>Krikbuzz Live — Developer Reference</h1>
+  <p>Real-time cricket match centre. This page documents what is in the repo today: the server (§1–§8) and the web app (§9).</p>
+</header>
+
+<!-- 1 -->
+<section id="overview">
+<h2>1. Overview</h2>
+<p>Krikbuzz Live is a live scoreboard and ball-by-ball feed for fans, with over predictions, a leaderboard, moderated chat, grounded AI (live commentary, Ask the match, innings summaries), wicket alerts and an installable offline PWA. One Node process serves the REST API, the WebSocket hub and (in production) the built web app, so there is a single origin and no CORS to configure.</p>
+
+<div class="tw"><table>
+<thead><tr><th scope="col">Layer</th><th scope="col">Technology</th></tr></thead>
+<tbody>
+<tr><th scope="row">Language</th><td>TypeScript, npm workspaces monorepo, Node ≥ 20 (ESM)</td></tr>
+<tr><th scope="row">Server</th><td>Fastify 5, <code>ws</code>, zod (validation), jose (HS256 JWT), bcryptjs (cost 10)</td></tr>
+<tr><th scope="row">Database</th><td>Postgres via Drizzle ORM (<code>pg</code> pool, max 10). PGlite (in-process Postgres/WASM) for tests and zero-setup runs</td></tr>
+<tr><th scope="row">Web</th><td>React 19 + Vite 8 PWA (service worker, Web Push); Vite proxies <code>/api</code> and <code>/ws</code> to port 4000 in dev</td></tr>
+<tr><th scope="row">Shared</th><td><code>@krikbuzz/shared</code>: domain types, scoreboard fold, prediction scoring (source-only package, consumed as TypeScript)</td></tr>
+<tr><th scope="row">LLM</th><td>Groq first, Gemini fallback, both via the OpenAI-compatible chat-completions endpoint (<code>lib/llm.ts</code>): moderation, commentary, Ask, summaries. Optional, with non-AI fallbacks</td></tr>
+<tr><th scope="row">Scale-out (optional)</th><td>Redis via <code>ioredis</code>: event bus, shared rate limits, simulator leader lock</td></tr>
+<tr><th scope="row">Push (optional)</th><td><code>web-push</code> with VAPID keys</td></tr>
+<tr><th scope="row">Build / test</th><td>tsup (server), Vite (web), Vitest</td></tr>
+</tbody></table></div>
+
+<h3>System overview</h3>
+<figure class="fig" id="fig-sys"><div class="fig-scroll"><svg class="sv" viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="sys-title" aria-label="System overview: the browser talks HTTPS and WebSocket to one Node instance containing Fastify, the ws hub and the simulator, which uses Postgres. Redis, the LLM providers and Web Push are optional dashed components."><title id="sys-title">System overview</title><defs><marker id="sys-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="sys-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="sys-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><rect x="20" y="120" width="150" height="90" rx="8" class="b-white"/><text x="95.0" y="144.0" class="t-h" text-anchor="middle">Browser</text><text x="95.0" y="161.0" class="t-m" text-anchor="middle">React PWA</text><text x="95.0" y="178.0" class="t-m" text-anchor="middle">service worker</text><text x="95.0" y="195.0" class="t-m" text-anchor="middle">Vite in dev</text><rect x="230" y="40" width="460" height="270" rx="12" class="txn"/><text x="242" y="62" class="t-tag" text-anchor="start">NODE INSTANCE (run 1 or more)</text><rect x="250" y="76" width="420" height="66" rx="8" class="b-navy"/><text x="460.0" y="96.5" class="t-hl" text-anchor="middle">Fastify</text><text x="460.0" y="113.5" class="t-w" text-anchor="middle">REST /api · modules → services</text><text x="460.0" y="130.5" class="t-w" text-anchor="middle">serves the built web app</text><rect x="250" y="156" width="420" height="56" rx="8" class="b-navy"/><text x="460.0" y="180.0" class="t-hl" text-anchor="middle">ws hub  /ws</text><text x="460.0" y="197.0" class="t-w" text-anchor="middle">rooms per match · replay · heartbeat</text><rect x="250" y="226" width="420" height="66" rx="8" class="b-navy"/><text x="460.0" y="246.5" class="t-hl" text-anchor="middle">Simulator</text><text x="460.0" y="263.5" class="t-w" text-anchor="middle">engine + timer (leader only), only writer of balls</text><text x="460.0" y="280.5" class="t-w" text-anchor="middle">AI commentary, summaries, push via onBall</text><polyline points="172,150 228,110" class="ln" marker-end="url(#sys-ah)"/><text x="160" y="98" class="t-d" text-anchor="end">HTTPS  /api</text><polyline points="172,180 228,184" class="ln" marker-end="url(#sys-ah)"/><text x="160" y="232" class="t-d" text-anchor="end">WSS  /ws</text><rect x="740" y="120" width="200" height="90" rx="8" class="b-lime"/><text x="840.0" y="152.5" class="t-h" text-anchor="middle">Postgres</text><text x="840.0" y="169.5" class="t-d" text-anchor="middle">Drizzle, pg pool</text><text x="840.0" y="186.5" class="t-d" text-anchor="middle">PGlite in tests</text><polyline points="692,160 738,160" class="ln" marker-end="url(#sys-ah)"/><polyline points="738,172 694,172" class="ln" marker-end="url(#sys-ah)"/><rect x="230" y="360" width="190" height="80" rx="8" class="b-dash"/><text x="325.0" y="387.5" class="t-h" text-anchor="middle">Redis (optional)</text><text x="325.0" y="404.5" class="t-m" text-anchor="middle">pub/sub fan-out, rate</text><text x="325.0" y="421.5" class="t-m" text-anchor="middle">limits, leader lock</text><rect x="440" y="360" width="220" height="80" rx="8" class="b-dash"/><text x="550.0" y="387.5" class="t-h" text-anchor="middle">LLM (optional)</text><text x="550.0" y="404.5" class="t-m" text-anchor="middle">Groq → Gemini: moderation,</text><text x="550.0" y="421.5" class="t-m" text-anchor="middle">commentary, Ask, summaries</text><rect x="690" y="360" width="250" height="80" rx="8" class="b-dash"/><text x="815.0" y="387.5" class="t-h" text-anchor="middle">Web Push (optional)</text><text x="815.0" y="404.5" class="t-m" text-anchor="middle">VAPID keys: wicket alerts</text><text x="815.0" y="421.5" class="t-m" text-anchor="middle">to subscribed browsers</text><polyline points="325,358 325,312" class="ln ln-g" marker-end="url(#sys-ahg)"/><polyline points="550,358 550,312" class="ln ln-g" marker-end="url(#sys-ahg)"/><polyline points="815,358 815,330 655,330 655,312" class="ln ln-g" marker-end="url(#sys-ahg)"/><text x="20" y="460" class="t-m" text-anchor="start">dashed = optional: each one is off unless its env var is set, and the app still works without it</text></svg></div><figcaption>One process serves the site, the REST API and the WebSocket on a single origin, so there is no CORS. Several instances can run side by side when <code>REDIS_URL</code> is set (see §4 Realtime); only Postgres is required to share state.</figcaption></figure>
+<h3>Run it</h3>
+<pre>cp .env.example .env        # set JWT_SECRET (32+ chars)
+npm install
+docker compose up -d        # optional: Postgres 16 + Redis 7
+npm run db:migrate          # apply migrations + seed
+npm run dev                 # server :4000 and web :5173</pre>
+<p>With <code>DEMO_AUTOPLAY=true</code> (default) the server starts bowling the demo match as soon as it boots. <code>docker compose --profile scale up --build</code> runs two app instances behind nginx on <code>http://localhost:8080</code> (§4 “Two instances”).</p>
+<p>For a zero-setup run, leave <code>DATABASE_URL</code> empty outside production (it falls back to <code>pglite://./data/pglite</code>). The server also migrates and seeds itself on every boot, inside a startup lock (see §4).</p>
+
+<div class="tw"><table>
+<thead><tr><th scope="col">Root script</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>npm run dev</code></th><td>Server (<code>tsx watch</code>) and web (Vite) together via <code>concurrently</code></td></tr>
+<tr><th scope="row"><code>npm run build</code></th><td>Builds web, then server (<code>tsup</code> → <code>apps/server/dist</code>)</td></tr>
+<tr><th scope="row"><code>npm start</code></th><td><code>node dist/index.js</code> in <code>apps/server</code></td></tr>
+<tr><th scope="row"><code>npm test</code></th><td>Vitest in every workspace that has a <code>test</code> script (shared, server)</td></tr>
+<tr><th scope="row"><code>npm run typecheck</code></th><td><code>tsc --noEmit</code> in every workspace</td></tr>
+<tr><th scope="row"><code>npm run db:generate</code></th><td><code>drizzle-kit generate</code>: new SQL migration from <code>schema.ts</code></td></tr>
+<tr><th scope="row"><code>npm run db:migrate</code></th><td>Apply migrations and seed, then exit</td></tr>
+</tbody></table></div>
+<p>The server resolves <code>drizzle/</code> and <code>../web/dist</code> relative to its working directory, so it must run from <code>apps/server</code> (npm <code>-w</code> does this).</p>
+
+<h3>Repo map</h3>
+<pre>packages/shared/src     types.ts · scoreboard.ts · predictions.ts · live.ts
+apps/server/
+  drizzle/              0000_init.sql + meta (generated migrations)
+  src/index.ts          entry: load config, listen, graceful shutdown
+  src/server.ts         createServer(): DB, startup lock, migrate, seed, Redis, buildApp, leader election
+  src/app.ts            buildApp(): bus, services, hub, error handler, module registration, static files
+  src/config.ts         zod-validated env
+  src/db/               schema.ts · client.ts · migrate.ts · seed.ts
+  src/lib/              context · errors · guards · llm · password · rateLimit · tokens
+                        redis · bus · leader   (optional multi-instance support)
+  src/modules/
+    health · auth · matches      routes + service
+    predictions                  routes + service (lock, score, void, leaderboard)
+    chat                         routes + service + moderation
+    ai                           facts · grounding · ask · commentator · summaries · routes
+    push                         routes + service (Web Push wicket alerts)
+    simulator                    engine (pure) · simulator (timer) · commentary · squads
+  src/ws/hub.ts         WebSocket hub: replay handshake, delivery through the bus
+  test/                 contract · live · ws · predictions · chat · ai · engine · scale · push
+                        config · tokens · rateLimit
+apps/web/               React PWA: src/{components,lib,styles}, public/{sw.js,manifest,icons}
+deploy/nginx.conf       load balancer for the two-instance compose profile
+scripts/ws-fanout.mjs   realtime load check (N clients, M balls)
+</pre>
+</section>
+
+<!-- 2 -->
+<section id="schema">
+<h2>2. Schema</h2>
+<p>Defined in <code>apps/server/src/db/schema.ts</code> (Drizzle) and applied by <code>drizzle/0000_init.sql</code>. Nine tables plus one enum, <code>role</code> (<code>fan</code>, <code>admin</code>). Every foreign key is <code>ON DELETE NO ACTION</code>. All nine tables are used by the server today.</p>
+
+<h3 id="conventions">Conventions</h3>
+<ul>
+<li><b><code>seq</code></b> is a per-match integer that only goes up, allocated atomically from <code>matches.last_seq</code> (<code>UPDATE … SET last_seq = last_seq + 1 RETURNING</code>). It never resets across innings or demo-match restarts, so a client's <code>since=&lt;seq&gt;</code> stays valid forever.</li>
+<li><b><code>over</code></b> is 1-based (the 5th over is <code>5</code>). <code>ball_in_over</code> is 1–6; a wide or no-ball carries the number of the ball still to come.</li>
+<li><b><code>edition</code></b> counts restarts of the always-live demo match (starts at 1). Overs and predictions are keyed by it so a replayed match never collides with an earlier run. When a new edition starts, balls from editions older than the previous one are deleted (bounded replay; <code>seq</code> still never resets). Predictions and points are kept, so the leaderboard is cumulative.</li>
+<li><b>Emails</b> are stored lower-case. The zod schema trims and lower-cases input; the seed lower-cases the admin email.</li>
+<li><b>One prediction per fan per over</b> is enforced by the unique constraint <code>predictions_one_per_over</code>, not by application code.</li>
+<li>All timestamps are <code>timestamptz</code>. <code>score</code> on a ball is the scoreboard after that ball, so clients never recompute it.</li>
+</ul>
+
+<h3 id="erd">Relationships</h3>
+<div class="erd" role="img" aria-label="Entity relationship diagram. matches is referenced by players, balls, overs, predictions, chat_messages and innings_summaries. users is referenced by predictions and chat_messages. push_subscriptions stands alone.">
+  <div class="ent"><h4>matches</h4><ul><li>id (PK)</li><li>title, team_a, team_b</li><li>format_overs, status</li><li>edition, last_seq</li></ul></div>
+  <div class="ent"><h4>players</h4><ul><li>id (PK)</li><li class="fk">match_id → matches</li><li>team, name</li></ul></div>
+  <div class="ent"><h4>balls</h4><ul><li>PK (match_id, seq)</li><li class="fk">match_id → matches</li><li>edition, innings, over</li><li>score, wicket (jsonb)</li></ul></div>
+  <div class="ent"><h4>overs</h4><ul><li>PK (match_id, edition, innings, over)</li><li class="fk">match_id → matches</li><li>status, runs</li></ul></div>
+  <div class="ent"><h4>predictions</h4><ul><li>id (PK)</li><li class="fk">match_id → matches</li><li class="fk">user_id → users</li><li>UNIQUE (match, edition, innings, over, user)</li></ul></div>
+  <div class="ent"><h4>chat_messages</h4><ul><li>id (PK)</li><li class="fk">match_id → matches</li><li class="fk">user_id → users</li><li>status, reason</li></ul></div>
+  <div class="ent"><h4>innings_summaries</h4><ul><li>PK (match_id, edition, innings)</li><li class="fk">match_id → matches</li><li>summary, highlights</li><li>source: llm | template</li></ul></div>
+  <div class="ent"><h4>push_subscriptions</h4><ul><li>endpoint (PK)</li><li>p256dh, auth</li></ul></div>
+  <div class="ent"><h4>users</h4><ul><li>id (PK)</li><li>email (UNIQUE)</li><li>role: fan | admin</li></ul></div>
+</div>
+<p class="legend">Blue rows are foreign keys. One match has many players, balls, overs, predictions, chat messages and innings summaries; one user has many predictions and chat messages. <code>overs</code> has no FK to <code>predictions</code>: they join on (match, edition, innings, over).</p>
+
+<h3 id="tables">Tables</h3>
+<p>Column tables list <i>Null</i> as <code>NO</code> (NOT NULL) or <code>yes</code>.</p>
+
+<div class="card"><h3>users</h3><p>Accounts for fans and admins. Admin is only ever created by the env seed.</p>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Null</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">id</th><td>uuid</td><td>NO</td><td><code>gen_random_uuid()</code></td><td>PK</td></tr>
+<tr><th scope="row">email</th><td>text</td><td>NO</td><td>—</td><td>UNIQUE (<code>users_email_unique</code>), lower-case</td></tr>
+<tr><th scope="row">password_hash</th><td>text</td><td>NO</td><td>—</td><td>bcrypt</td></tr>
+<tr><th scope="row">name</th><td>text</td><td>NO</td><td>—</td><td>display name</td></tr>
+<tr><th scope="row">role</th><td>role enum</td><td>NO</td><td><code>'fan'</code></td><td></td></tr>
+<tr><th scope="row">created_at</th><td>timestamptz</td><td>NO</td><td><code>now()</code></td><td></td></tr>
+</tbody></table></div></div>
+
+<div class="card"><h3>matches</h3><p>One row per match. The seed creates the always-live match <code>demo</code> (“Monsoon Riders vs Desert Hawks”, <code>DEMO_OVERS</code> overs, status <code>live</code>). Nothing in the code sets <code>finished</code> yet.</p>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Null</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">id</th><td>text</td><td>NO</td><td>—</td><td>PK (slug, e.g. <code>demo</code>)</td></tr>
+<tr><th scope="row">title, team_a, team_b</th><td>text</td><td>NO</td><td>—</td><td></td></tr>
+<tr><th scope="row">format_overs</th><td>integer</td><td>NO</td><td><code>20</code></td><td></td></tr>
+<tr><th scope="row">status</th><td>text</td><td>NO</td><td><code>'scheduled'</code></td><td><code>scheduled | live | paused | finished</code> (TS enum; no DB CHECK). <code>paused</code> is how an admin stops the demo simulator, on whichever instance leads it. The seed inserts <code>demo</code> as <code>live</code></td></tr>
+<tr><th scope="row">edition</th><td>integer</td><td>NO</td><td><code>1</code></td><td>+1 per demo restart</td></tr>
+<tr><th scope="row">last_seq</th><td>integer</td><td>NO</td><td><code>0</code></td><td>last ball <code>seq</code> handed out; the simulator does <code>UPDATE … SET last_seq = last_seq + 1 RETURNING</code> inside the ball transaction</td></tr>
+<tr><th scope="row">created_at</th><td>timestamptz</td><td>NO</td><td><code>now()</code></td><td>list order</td></tr>
+</tbody></table></div></div>
+
+<div class="card"><h3>players</h3><p>Squads per match. The seed inserts 22 demo players (ids <code>mr-1…mr-11</code>, <code>dh-1…dh-11</code>); <code>batting_position</code> runs 1–22: team A's order, then team B's. Returned by <code>GET /api/matches/:id</code>.</p>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Null</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">id</th><td>text</td><td>NO</td><td>—</td><td>PK</td></tr>
+<tr><th scope="row">match_id</th><td>text</td><td>NO</td><td>—</td><td>FK → matches.id</td></tr>
+<tr><th scope="row">team</th><td>text</td><td>NO</td><td>—</td><td></td></tr>
+<tr><th scope="row">name</th><td>text</td><td>NO</td><td>—</td><td></td></tr>
+<tr><th scope="row">batting_position</th><td>integer</td><td>NO</td><td>—</td><td></td></tr>
+</tbody></table></div></div>
+
+<div class="card"><h3>balls</h3><p>Every delivery, the source of truth for replay (<code>GET …/balls</code>, WebSocket).</p>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Null</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">match_id</th><td>text</td><td>NO</td><td>—</td><td>FK → matches.id; PK part 1</td></tr>
+<tr><th scope="row">seq</th><td>integer</td><td>NO</td><td>—</td><td>PK part 2 (<code>balls_match_id_seq_pk</code>)</td></tr>
+<tr><th scope="row">edition, innings, over, ball_in_over</th><td>integer</td><td>NO</td><td>—</td><td>over is 1-based</td></tr>
+<tr><th scope="row">striker, non_striker, bowler</th><td>text</td><td>NO</td><td>—</td><td>player ids (not FKs)</td></tr>
+<tr><th scope="row">runs_bat</th><td>integer</td><td>NO</td><td><code>0</code></td><td></td></tr>
+<tr><th scope="row">extra_type</th><td>text</td><td>yes</td><td>—</td><td>plain text, typed in TS as <code>ExtraType</code>: <code>wide | noball | bye | legbye</code></td></tr>
+<tr><th scope="row">extra_runs</th><td>integer</td><td>NO</td><td><code>0</code></td><td></td></tr>
+<tr><th scope="row">wicket</th><td>jsonb</td><td>yes</td><td>—</td><td>typed jsonb: <code>{kind, playerOut, fielder?}</code></td></tr>
+<tr><th scope="row">is_legal</th><td>boolean</td><td>NO</td><td>—</td><td>false for wide / no-ball</td></tr>
+<tr><th scope="row">score</th><td>jsonb</td><td>NO</td><td>—</td><td>typed jsonb: <code>ScoreSummary</code> after this ball</td></tr>
+<tr><th scope="row">commentary</th><td>text</td><td>yes</td><td>—</td><td></td></tr>
+<tr><th scope="row">created_at</th><td>timestamptz</td><td>NO</td><td><code>now()</code></td><td></td></tr>
+</tbody></table></div>
+<p>Indexes: the composite primary key <code>(match_id, seq)</code> serves the <code>seq &gt; since</code> query.</p></div>
+
+<div class="card"><h3>overs</h3><p>One row per over, driving the prediction lifecycle: <code>open</code> when a first prediction is made, <code>locked</code> when its first ball is bowled, <code>scored</code> (with <code>runs</code>) when it ends, <code>void</code> if the innings ended or the demo restarted before it finished. Rows are created lazily, by a prediction or by the ball.</p>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Null</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">match_id</th><td>text</td><td>NO</td><td>—</td><td>FK → matches.id; PK</td></tr>
+<tr><th scope="row">edition, innings, over</th><td>integer</td><td>NO</td><td>—</td><td>PK (<code>overs_match_id_edition_innings_over_pk</code>)</td></tr>
+<tr><th scope="row">status</th><td>text</td><td>NO</td><td><code>'open'</code></td><td><code>open | locked | scored | void</code></td></tr>
+<tr><th scope="row">runs</th><td>integer</td><td>yes</td><td>—</td><td>set when scored</td></tr>
+<tr><th scope="row">locked_at, scored_at</th><td>timestamptz</td><td>yes</td><td>—</td><td></td></tr>
+</tbody></table></div></div>
+
+<div class="card"><h3>predictions</h3><p>A fan's bucket guess for one over. <code>points</code> stays null until the over is scored (10 / 3 / 0); void overs stay null.</p>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Null</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">id</th><td>uuid</td><td>NO</td><td><code>gen_random_uuid()</code></td><td>PK</td></tr>
+<tr><th scope="row">match_id</th><td>text</td><td>NO</td><td>—</td><td>FK → matches.id</td></tr>
+<tr><th scope="row">edition, innings, over</th><td>integer</td><td>NO</td><td>—</td><td></td></tr>
+<tr><th scope="row">user_id</th><td>uuid</td><td>NO</td><td>—</td><td>FK → users.id</td></tr>
+<tr><th scope="row">bucket</th><td>text</td><td>NO</td><td>—</td><td><code>0-5 | 6-10 | 11+</code> (TS type from <code>BUCKETS</code>)</td></tr>
+<tr><th scope="row">points</th><td>integer</td><td>yes</td><td>—</td><td>null until scored</td></tr>
+<tr><th scope="row">created_at</th><td>timestamptz</td><td>NO</td><td><code>now()</code></td><td></td></tr>
+</tbody></table></div>
+<p>Unique <code>predictions_one_per_over</code> on <code>(match_id, edition, innings, over, user_id)</code>. Index <code>predictions_match_user_idx</code> on <code>(match_id, user_id)</code> for a fan's history and the leaderboard.</p></div>
+
+<div class="card"><h3>chat_messages</h3><p>Fan chat. Blocked messages are stored too (<code>status = blocked</code>, with a <code>reason</code>) for audit, but never returned or broadcast.</p>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Null</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">id</th><td>uuid</td><td>NO</td><td><code>gen_random_uuid()</code></td><td>PK</td></tr>
+<tr><th scope="row">match_id</th><td>text</td><td>NO</td><td>—</td><td>FK → matches.id</td></tr>
+<tr><th scope="row">user_id</th><td>uuid</td><td>NO</td><td>—</td><td>FK → users.id</td></tr>
+<tr><th scope="row">text</th><td>text</td><td>NO</td><td>—</td><td></td></tr>
+<tr><th scope="row">status</th><td>text</td><td>NO</td><td>—</td><td><code>allowed | blocked</code></td></tr>
+<tr><th scope="row">reason</th><td>text</td><td>yes</td><td>—</td><td></td></tr>
+<tr><th scope="row">created_at</th><td>timestamptz</td><td>NO</td><td><code>now()</code></td><td></td></tr>
+</tbody></table></div>
+<p>Index <code>chat_match_created_idx</code> on <code>(match_id, created_at)</code> for recent-history loads.</p></div>
+
+
+<div class="card"><h3>innings_summaries</h3><p>One AI (or template) summary per finished innings, written by the simulator's <code>onBall</code> hook and returned by <code>GET /api/matches/:id/summaries</code>.</p>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Null</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">match_id</th><td>text</td><td>NO</td><td>—</td><td>FK → matches.id; PK part 1</td></tr>
+<tr><th scope="row">edition, innings</th><td>integer</td><td>NO</td><td>—</td><td>PK parts 2 and 3 (<code>(match_id, edition, innings)</code>), so a re-run replaces the row</td></tr>
+<tr><th scope="row">summary</th><td>text</td><td>NO</td><td>—</td><td>2–3 sentences</td></tr>
+<tr><th scope="row">highlights</th><td>jsonb</td><td>NO</td><td>—</td><td>typed <code>{ seq: number | null, text }[]</code>, exactly 3</td></tr>
+<tr><th scope="row">source</th><td>text</td><td>NO</td><td>—</td><td><code>llm | template</code></td></tr>
+<tr><th scope="row">created_at</th><td>timestamptz</td><td>NO</td><td><code>now()</code></td><td></td></tr>
+</tbody></table></div></div>
+
+<div class="card"><h3>push_subscriptions</h3><p>Browsers that asked for wicket alerts (Web Push). Not tied to a user: anyone can subscribe.</p>
+<div class="tw"><table><thead><tr><th scope="col">Column</th><th scope="col">Type</th><th scope="col">Null</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody>
+<tr><th scope="row">endpoint</th><td>text</td><td>NO</td><td>—</td><td>PK (the push service URL); subscribing again updates the keys</td></tr>
+<tr><th scope="row">p256dh, auth</th><td>text</td><td>NO</td><td>—</td><td>the browser's encryption keys</td></tr>
+<tr><th scope="row">created_at</th><td>timestamptz</td><td>NO</td><td><code>now()</code></td><td></td></tr>
+</tbody></table></div></div>
+</section>
+
+<!-- 3 -->
+<section id="endpoints">
+<h2>3. Endpoints</h2>
+<p>All routes live under <code>/api</code> except the WebSocket at <code>/ws</code>. Request bodies are JSON (limit 16 KiB). “Bearer” means <code>Authorization: Bearer &lt;token&gt;</code> with the token from signup or login. Examples assume <code>http://localhost:4000</code>.</p>
+
+<h3 id="errors">Error format</h3>
+<p>Every HTTP error is JSON:</p>
+<pre>{ "error": "validation_error", "message": "Request is not valid.", "details": [ { "path": "email", "message": "Invalid email address" } ] }</pre>
+<p><code>details</code> is present only when the error has any. Codes in use:</p>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col"><code>error</code></th><th scope="col">When</th></tr></thead><tbody>
+<tr><th scope="row">400</th><td><code>validation_error</code></td><td>zod parse failed (<code>details</code> lists <code>path</code> + <code>message</code>)</td></tr>
+<tr><th scope="row">400</th><td><code>bad_request</code></td><td>Fastify's own other 4xx client errors, e.g. malformed JSON. <code>message</code> comes from Fastify</td></tr>
+<tr><th scope="row">413</th><td><code>payload_too_large</code></td><td>body over 16 KiB</td></tr>
+<tr><th scope="row">415</th><td><code>unsupported_media_type</code></td><td>wrong content type</td></tr>
+<tr><th scope="row">401</th><td><code>unauthorized</code>, <code>invalid_credentials</code></td><td>missing/invalid token; wrong login</td></tr>
+<tr><th scope="row">403</th><td><code>forbidden</code></td><td>valid token, wrong role</td></tr>
+<tr><th scope="row">404</th><td><code>not_found</code></td><td>unknown match or unknown API path</td></tr>
+<tr><th scope="row">409</th><td><code>email_taken</code>, <code>prediction_locked</code>, <code>already_predicted</code></td><td>duplicate signup; over closed or not open; second prediction for one over</td></tr>
+<tr><th scope="row">422</th><td><code>message_blocked</code></td><td>chat message refused by moderation (<code>details.reason</code>)</td></tr>
+<tr><th scope="row">429</th><td><code>rate_limited</code></td><td>too many signup / login attempts or failed logins, more than 5 chat messages in 10 s, 20 Ask questions or 10 push subscriptions in a minute</td></tr>
+<tr><th scope="row">500</th><td><code>internal_error</code></td><td>anything unexpected; details are logged, never returned</td></tr>
+<tr><th scope="row">501</th><td><code>not_implemented</code></td><td>simulator stub</td></tr>
+</tbody></table></div>
+
+<h4>429 and Retry-After</h4>
+<p>A 429 carries a <code>Retry-After</code> header (whole seconds, minimum 1) and the same value in <code>details.retryAfter</code>:</p>
+<pre>HTTP/1.1 429 Too Many Requests
+Retry-After: 42
+
+{ "error": "rate_limited", "message": "Too many failed sign-ins. Try again shortly.", "details": { "retryAfter": 42 } }</pre>
+<p>Limiters are async sliding windows (<code>lib/rateLimit.ts</code>, with <code>check()</code> to read the wait without recording and <code>hit()</code> to record). They run in memory, or as one atomic Lua script in Redis when <code>REDIS_URL</code> is set, so the limit holds across instances. Five exist, all in <code>AppContext.limiters</code>: <b>passwordWork</b> (120 signup / login attempts per minute per IP, guarding bcrypt), <b>failedLogins</b> (10 per minute per IP + email), <b>subscribe</b> (10 push subscriptions per minute per IP), <b>chat</b> (5 messages per 10 s per user) and <b>ask</b> (20 per minute per IP). If Redis is configured but unreachable a limiter falls back to this instance's memory instead of failing the request.</p>
+
+<!-- health -->
+<article class="card ep" id="ep-health">
+<h3><span class="badge get">GET</span>/api/health <span class="auth">No auth</span></h3>
+<p>Liveness probe. Does not touch the database.</p>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><code>{ "status": "ok" }</code></td></tr></tbody></table></div>
+<pre>curl http://localhost:4000/api/health</pre>
+</article>
+
+<!-- signup -->
+<article class="card ep" id="ep-signup">
+<h3><span class="badge post">POST</span>/api/auth/signup <span class="auth">No auth</span></h3>
+<p>Creates a <b>fan</b> account and signs them in. A <code>role</code> in the body is ignored: admin can only be seeded from env.</p>
+<h4>Body</h4>
+<div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">email</th><td>string, trimmed, lower-cased, valid email, max 254</td></tr>
+<tr><th scope="row">password</th><td>string, at least 8 characters and at most 72 bytes in UTF-8 (bcrypt only reads 72 bytes, so longer passwords are rejected rather than truncated)</td></tr>
+<tr><th scope="row">name</th><td>string, trimmed, 1–40 characters</td></tr>
+</tbody></table></div>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">201</span></td><td><code>{ "token": "&lt;jwt&gt;", "user": { "id", "email", "name", "role": "fan" } }</code></td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code> with <code>details</code></td></tr>
+<tr><td><span class="status">429</span></td><td><code>rate_limited</code> + <code>Retry-After</code>: more than 120 signup / login attempts per minute from one IP (every attempt counts; checked first, before the body is validated)</td></tr>
+<tr><td><span class="status">409</span></td><td><code>email_taken</code>: “An account with this email already exists.” (the insert is attempted directly and a Postgres unique violation, code 23505, becomes this 409, so racing signups get one 201 and one 409)</td></tr>
+</tbody></table></div>
+<pre>curl -X POST http://localhost:4000/api/auth/signup \
+  -H 'content-type: application/json' \
+  -d '{"email":"ada@example.com","password":"correct-horse","name":"Ada"}'</pre>
+</article>
+
+<!-- login -->
+<article class="card ep" id="ep-login">
+<h3><span class="badge post">POST</span>/api/auth/login <span class="auth">No auth</span></h3>
+<p>Exchanges email + password for a token. Unknown email and wrong password give the identical 401 and take the same time (the password is compared against a dummy hash when the account is missing).</p>
+<h4>Body</h4>
+<div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">email</th><td>same as signup</td></tr>
+<tr><th scope="row">password</th><td>string, 1–128 characters (the 72-byte rule applies to signup only)</td></tr>
+</tbody></table></div>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><code>{ "token", "user": { "id", "email", "name", "role" } }</code></td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code></td></tr>
+<tr><td><span class="status">401</span></td><td><code>invalid_credentials</code>: “Email or password is wrong.”</td></tr>
+<tr><td><span class="status">429</span></td><td><code>rate_limited</code> + <code>Retry-After</code>. Two limits apply. The failed-login limit counts only <b>failed</b> attempts: 10 per 60 s per <code>ip:email</code>. Separately, a per-IP cap of 120 signup / login attempts per minute (<code>passwordWork</code>, every attempt counts) guards the bcrypt CPU cost; it is checked after the body is validated and before the failed-login check. Successful logins are never counted or blocked. The limiter is checked before the password, so once tripped even a correct password gets 429 until the window clears. Malformed bodies (400) do not count</td></tr>
+</tbody></table></div>
+<p>The client IP is read through <code>TRUST_PROXY_HOPS</code> (only the first N proxy hops are trusted), so <code>X-Forwarded-For</code> cannot be spoofed past them.</p>
+<pre>curl -X POST http://localhost:4000/api/auth/login \
+  -H 'content-type: application/json' \
+  -d '{"email":"ada@example.com","password":"correct-horse"}'</pre>
+</article>
+
+<!-- me -->
+<article class="card ep" id="ep-me">
+<h3><span class="badge get">GET</span>/api/auth/me <span class="auth">Bearer</span></h3>
+<p>Returns the account behind the token, read fresh from the database (so a deleted account stops working before the token expires).</p>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><code>{ "user": { "id", "email", "name", "role" } }</code></td></tr>
+<tr><td><span class="status">401</span></td><td><code>unauthorized</code>: “Sign in to do this.” (no/malformed header), “Your session is not valid. Sign in again.” (bad/expired token), or “Account no longer exists.”</td></tr>
+</tbody></table></div>
+<pre>curl http://localhost:4000/api/auth/me -H "authorization: Bearer $TOKEN"</pre>
+</article>
+
+<!-- matches -->
+<article class="card ep" id="ep-matches">
+<h3><span class="badge get">GET</span>/api/matches <span class="auth">No auth</span></h3>
+<p>Lists all matches, oldest first.</p>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><code>{ "matches": [ { "id", "title", "teamA", "teamB", "formatOvers", "status", "edition" } ] }</code></td></tr>
+</tbody></table></div>
+<pre>curl http://localhost:4000/api/matches</pre>
+</article>
+
+<!-- detail -->
+<article class="card ep" id="ep-detail">
+<h3><span class="badge get">GET</span>/api/matches/:id <span class="auth">No auth</span></h3>
+<p>One match with its squads and where it stands now. <code>live</code> is derived from the last stored ball (<code>liveStateAfter</code> in shared): <code>nextOver</code> is the first over of that innings that has not started, the one fans can predict.</p>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><pre>{ "match":   { "id", "title", "teamA", "teamB", "formatOvers", "status", "edition" },
+  "players": [ { "id": "mr-1", "name": "Arjun Mehta", "team": "Monsoon Riders" } ],   // by batting_position
+  "live":    { "edition": 3, "innings": 1, "nextOver": 8, "battingTeam": "Monsoon Riders",
+               "score": { "runs", "wickets", "legalBalls", "overs", "runRate", "target"?, "requiredRate"? } | null } }</pre></td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: id not 1–64 characters</td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code>: “No match with this id.”</td></tr>
+</tbody></table></div>
+<p><code>score</code> is <code>null</code> before the first ball of an edition or an innings. Between innings, <code>innings</code> is 2 and <code>nextOver</code> is 1. After the second innings <code>nextOver</code> is <code>formatOvers + 1</code> (nothing left to predict) until the next ball starts a new edition.</p>
+<pre>curl http://localhost:4000/api/matches/demo</pre>
+</article>
+
+<!-- balls -->
+<article class="card ep" id="ep-balls">
+<h3><span class="badge get">GET</span>/api/matches/:id/balls?since= <span class="auth">No auth</span></h3>
+<p>Every ball with <code>seq &gt; since</code>, in order. Same data the WebSocket replays. Balls from editions older than the previous one are pruned, so the list stays bounded.</p>
+<h4>Parameters</h4>
+<div class="tw"><table><thead><tr><th scope="col">Name</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">:id (path)</th><td>string, 1–64 characters</td></tr>
+<tr><th scope="row">since (query)</th><td>integer ≥ 0, default <code>0</code></td></tr>
+</tbody></table></div>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><code>{ "balls": Ball[] }</code>: every ball with <code>seq</code> &gt; <code>since</code>, in order. No cap and no paging</td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code> (e.g. <code>since=-1</code>, <code>since=abc</code>, <code>since=1.5</code>)</td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code>: “No match with this id.” (checked in the service, <code>matchService.ballsSince</code>)</td></tr>
+</tbody></table></div>
+<details><summary>Ball shape</summary>
+<pre>{ "matchId": "demo", "seq": 41, "edition": 1, "innings": 1, "over": 7, "ballInOver": 5,
+  "striker": "p3", "nonStriker": "p4", "bowler": "p15", "runsBat": 4,
+  "extra": null,                                   // or { "type": "wide|noball|bye|legbye", "runs": 1 }
+  "wicket": null,                                  // or { "kind", "playerOut", "fielder"? }
+  "isLegal": true,
+  "score": { "runs": 52, "wickets": 1, "legalBalls": 41, "overs": "6.5", "runRate": 7.61,
+             "target"?: 150, "requiredRate"?: 9.1 },
+  "commentary": null, "ts": "2026-12-21T17:00:00.000Z" }</pre></details>
+<pre>curl 'http://localhost:4000/api/matches/demo/balls?since=0'</pre>
+<p>With autoplay on the table fills continuously; a <code>since</code> at or beyond the latest <code>seq</code> returns <code>{"balls":[]}</code>.</p>
+</article>
+
+<!-- predict -->
+<article class="card ep" id="ep-predict">
+<h3><span class="badge post">POST</span>/api/matches/:id/predictions <span class="auth">Bearer</span></h3>
+<p>Predict how many runs (extras included) an upcoming over will produce. One prediction per fan per over, accepted only until that over's first ball.</p>
+<h4>Body</h4>
+<div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">innings</th><td>integer 1–2 (numeric strings accepted)</td></tr>
+<tr><th scope="row">over</th><td>integer ≥ 1 (1-based)</td></tr>
+<tr><th scope="row">bucket</th><td><code>"0-5"</code>, <code>"6-10"</code> or <code>"11+"</code></td></tr>
+</tbody></table></div>
+<h4>Acceptance rules</h4>
+<ol>
+<li>Everything below runs in <b>one transaction</b>. It starts with <code>SELECT … FROM matches FOR SHARE</code>, which waits for any ball being recorded (that transaction updates the same row first), so the live state read next cannot be overtaken by an over, innings or edition ending. Unknown match: 404.</li>
+<li><code>over</code> must not exceed <code>formatOvers</code> (400). Against live state (computed from the last stored ball): <code>innings</code> must equal the current innings and <code>over</code> must be ≥ <code>live.nextOver</code>, otherwise 409 <code>prediction_locked</code>. Overs beyond the next one can be predicted ahead.</li>
+<li>The over row is inserted as <code>open</code> if missing, then read <code>FOR UPDATE</code>; if its status is not <code>open</code> the answer is 409 <code>prediction_locked</code> (“Over N has already started.”). The ball transaction upserts the same row to <code>locked</code>, so this is a second guard behind the live-state check. No prediction can land after an over's first ball.</li>
+<li>The unique constraint <code>predictions_one_per_over</code> turns a second prediction for the same over into 409 <code>already_predicted</code>.</li>
+</ol>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">201</span></td><td><pre>{ "prediction": { "id": "&lt;uuid&gt;", "edition": 3, "innings": 1, "over": 8, "bucket": "6-10",
+                  "points": null, "status": "open", "runs": null } }</pre></td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: bad body, or “This match has N overs.”</td></tr>
+<tr><td><span class="status">401</span></td><td><code>unauthorized</code></td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code></td></tr>
+<tr><td><span class="status">409</span></td><td><code>prediction_locked</code>: “Predictions are open for innings X, over Y onwards.” or “Over N has already started.”<br><code>already_predicted</code>: “You have already predicted over N.”</td></tr>
+</tbody></table></div>
+<h4>Scoring (done by the simulator when an over ends)</h4>
+<p>10 points for the right bucket, 3 for the adjacent one, 0 otherwise. Scoring only touches rows whose <code>points</code> is still null, so it is idempotent. If an innings ends (or the demo restarts) before an over finishes, that over is <code>void</code>: no points either way.</p>
+<pre>curl -X POST http://localhost:4000/api/matches/demo/predictions \
+  -H "authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+  -d '{"innings":1,"over":8,"bucket":"6-10"}'</pre>
+</article>
+
+<!-- mine -->
+<article class="card ep" id="ep-mine">
+<h3><span class="badge get">GET</span>/api/matches/:id/predictions/me <span class="auth">Bearer</span></h3>
+<p>The signed-in fan's predictions in the match's <em>current edition</em>, newest first (innings, then over, descending). <code>status</code> and <code>runs</code> come from the over row (<code>open</code> if there is none).</p>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><pre>{ "predictions": [ { "id", "edition", "innings", "over", "bucket",
+                    "points": 10 | 3 | 0 | null, "status": "open|locked|scored|void", "runs": 7 | null } ] }</pre></td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: bad id</td></tr>
+<tr><td><span class="status">401</span></td><td><code>unauthorized</code></td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code></td></tr>
+</tbody></table></div>
+<pre>curl http://localhost:4000/api/matches/demo/predictions/me -H "authorization: Bearer $TOKEN"</pre>
+</article>
+
+<!-- leaderboard -->
+<article class="card ep" id="ep-leaderboard">
+<h3><span class="badge get">GET</span>/api/matches/:id/leaderboard <span class="auth">No auth</span></h3>
+<p>Top 50 fans by cumulative points for the match <em>across every demo edition</em>. Ordered by points, then exact hits (10-point predictions), then name. Ranks are 1-based positions in that order (ties are not shared). The result is cached for 2 s to absorb read bursts. The same data, top 10, is pushed on <code>/ws</code> after every completed over (computed fresh, bypassing the cache).</p>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><pre>{ "leaderboard": [ { "rank": 1, "userId": "&lt;uuid&gt;", "name": "Ada", "points": 33, "exact": 3, "predictions": 5 } ] }</pre><code>predictions</code> counts all of the fan's predictions, including unscored ones.</td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: bad id</td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code></td></tr>
+</tbody></table></div>
+<pre>curl http://localhost:4000/api/matches/demo/leaderboard</pre>
+</article>
+
+<!-- chat get -->
+<article class="card ep" id="ep-chat-get">
+<h3><span class="badge get">GET</span>/api/matches/:id/chat <span class="auth">No auth</span></h3>
+<p>The latest 50 <em>allowed</em> messages, oldest first. Blocked messages are never returned.</p>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><pre>{ "messages": [ { "id": "&lt;uuid&gt;", "matchId": "demo", "user": { "id", "name" }, "text": "What a shot", "ts": "2026-12-21T17:00:00.000Z" } ] }</pre></td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: bad id</td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code></td></tr>
+</tbody></table></div>
+<pre>curl http://localhost:4000/api/matches/demo/chat</pre>
+</article>
+
+<!-- chat post -->
+<article class="card ep" id="ep-chat-post">
+<h3><span class="badge post">POST</span>/api/matches/:id/chat <span class="auth">Bearer</span></h3>
+<p>Posts a message. Pipeline: match lookup (404) → rate limit → moderation → store → broadcast to the match's sockets as a <code>chat</code> message. Blocked messages are stored (<code>status = blocked</code>) but answered with 422 and never broadcast.</p>
+<h4>Body</h4>
+<div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">text</th><td>string, trimmed, 1–280 characters</td></tr></tbody></table></div>
+<h4>Rate limit</h4>
+<p>5 messages per 10 s per user (sliding window; shared across instances with Redis). <b>Every attempt counts</b>, blocked ones too.</p>
+<h4>Moderation</h4>
+<ol>
+<li><b>Word list</b> (no network): text is lower-cased, leetspeak mapped (<code>0→o 1→i 3→e 4→a 5→s 7→t @→a $→s</code>), runs of single letters separated by dots, dashes, underscores, asterisks or spaces are joined (<code>f.u.c.k</code>), then split into words. A word that <em>starts with</em> a listed English or Hinglish abuse term is blocked (reason <code>abusive language</code>). Prefix matching avoids false hits such as “Scunthorpe” or “assassin”.</li>
+<li><b>LLM</b> (if a key is configured): the fast model returns <code>{allowed, reason}</code> JSON within a <b>1.5 s</b> budget, Groq then Gemini. The message is sent inside <code>&lt;message&gt;</code> tags and treated as untrusted.</li>
+<li><b>Fail-open:</b> no keys, a timeout, an error or an unparseable reply all allow the message. The word list still catches obvious abuse.</li>
+</ol>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">201</span></td><td><code>{ "message": { "id", "matchId", "user": { "id", "name" }, "text", "ts" } }</code></td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: empty (“Say something first”), over 280, bad id</td></tr>
+<tr><td><span class="status">401</span></td><td><code>unauthorized</code></td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code></td></tr>
+<tr><td><span class="status">422</span></td><td><code>message_blocked</code>: “Blocked by moderation: &lt;reason&gt;.” with <code>details: { "reason": "..." }</code></td></tr>
+<tr><td><span class="status">429</span></td><td><code>rate_limited</code> + <code>Retry-After</code>: “Slow down: 5 messages per 10 seconds. Try again in Ns.”</td></tr>
+</tbody></table></div>
+<pre>curl -X POST http://localhost:4000/api/matches/demo/chat \
+  -H "authorization: Bearer $TOKEN" -H 'content-type: application/json' \
+  -d '{"text":"What a shot!"}'</pre>
+</article>
+
+<!-- ask -->
+<article class="card ep" id="ep-ask">
+<h3><span class="badge post">POST</span>/api/matches/:id/ask <span class="auth">No auth</span></h3>
+<p>Answers a fan's question from the match's stored balls only. Open to everyone (the scoreboard is public), limited per IP to protect the LLM quota. Pipeline and guardrail: §4 “Ask the match”.</p>
+<h4>Body</h4>
+<div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">question</th><td>string, trimmed, 1–300 characters</td></tr></tbody></table></div>
+<h4>Responses (checked in this order)</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: bad id, or empty / over-long question (“Ask a question”)</td></tr>
+<tr><td><span class="status">429</span></td><td><code>rate_limited</code> + <code>Retry-After</code>: 20 questions per minute per IP (<code>TRUST_PROXY_HOPS</code> decides the IP). Checked before the match lookup</td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code>: unknown match</td></tr>
+<tr><td><span class="status">200</span></td><td><pre>{ "answer": "Kabir Rao is the top scorer with 47 off 31 balls.",
+  "answerable": true,
+  "source": "llm" | "rules" }</pre>When the data cannot answer, <code>answerable</code> is <code>false</code> and <code>answer</code> is the refusal: “I can only answer from this match's stored data, and it doesn't cover that.”</td></tr>
+</tbody></table></div>
+<pre>curl -X POST http://localhost:4000/api/matches/demo/ask \
+  -H 'content-type: application/json' -d '{"question":"Who is the top scorer?"}'</pre>
+</article>
+
+<!-- summaries -->
+<article class="card ep" id="ep-summaries">
+<h3><span class="badge get">GET</span>/api/matches/:id/summaries <span class="auth">No auth</span></h3>
+<p>End-of-innings summaries for the <em>latest edition that has any</em> (the current one, or the previous one while the new edition has none yet), ordered by innings (0, 1 or 2 items). They are also pushed on <code>/ws</code> as <code>innings_summary</code> when written.</p>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><pre>{ "summaries": [ {
+    "matchId": "demo", "edition": 3, "innings": 1,
+    "summary": "Monsoon Riders made 168/6 in 20.0 overs …",
+    "highlights": [ { "seq": 211, "text": "Biggest over: over 17 went for 19" }, { "seq": null, "text": "…" }, { "seq": null, "text": "…" } ],
+    "source": "llm" | "template",
+    "ts": "2026-12-21T17:00:00.000Z" } ] }</pre>Always exactly 3 highlights; <code>seq</code> points at the ball a highlight is about, or is <code>null</code>.</td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: bad id</td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code></td></tr>
+</tbody></table></div>
+<pre>curl http://localhost:4000/api/matches/demo/summaries</pre>
+</article>
+
+<!-- push key -->
+<article class="card ep" id="ep-push">
+<h3><span class="badge get">GET</span>/api/push/key <span class="auth">No auth</span></h3>
+<p>The VAPID public key a browser needs to subscribe to wicket alerts, or <code>null</code> when push is not configured (clients then hide the bell).</p>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><code>{ "publicKey": "&lt;base64url&gt;" | null }</code></td></tr></tbody></table></div>
+<pre>curl http://localhost:4000/api/push/key</pre>
+</article>
+
+<article class="card ep" id="ep-push-sub">
+<h3><span class="badge post">POST</span>/api/push/subscribe <span class="auth">No auth</span></h3>
+<p>Stores a browser's push subscription (upsert by <code>endpoint</code>). Every wicket then sends a notification to all subscribers.</p>
+<h4>Body</h4>
+<div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">subscription.endpoint</th><td>max 1000 characters; must be an <code>https</code> URL on a browser push service: <code>fcm.googleapis.com</code>, <code>*.push.services.mozilla.com</code>, <code>*.notify.windows.com</code> or <code>*.push.apple.com</code> (stops the server being used to POST to arbitrary hosts)</td></tr>
+<tr><th scope="row">subscription.keys.p256dh</th><td>string, 1–200 characters</td></tr>
+<tr><th scope="row">subscription.keys.auth</th><td>string, 1–100 characters</td></tr></tbody></table></div>
+<h4>Responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">201</span></td><td><code>{ "ok": true }</code></td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: “Wicket alerts are not enabled on this server.” (no VAPID keys; checked first), or an invalid body or a non-allowlisted endpoint</td></tr>
+<tr><td><span class="status">429</span></td><td><code>rate_limited</code> + <code>Retry-After</code>: more than 10 subscriptions per minute from one IP (checked after the “not enabled” check, before the body)</td></tr></tbody></table></div>
+<p>The notification payload is <code>{ title: "WICKET · &lt;batter&gt; out", body: "&lt;kind&gt; · 87/3 after 9.2 overs", url: "/", tag: "wicket" }</code>, sent with TTL 60 s via <code>web-push</code> by the instance that bowled the ball, in batches of 50 subscriptions with a 5 s timeout each. A subscription the push service reports gone (404 / 410) is deleted.</p>
+<pre>curl -X POST http://localhost:4000/api/push/subscribe -H 'content-type: application/json' \
+  -d '{"subscription":{"endpoint":"https://…","keys":{"p256dh":"…","auth":"…"}}}'</pre>
+</article>
+
+<article class="card ep" id="ep-push-unsub">
+<h3><span class="badge post">POST</span>/api/push/unsubscribe <span class="auth">No auth</span></h3>
+<p>Deletes a stored subscription. Idempotent: an unknown endpoint is not an error.</p>
+<h4>Body</h4>
+<div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">endpoint</th><td>URL, max 1000 characters</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">200</span></td><td><code>{ "ok": true }</code></td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code></td></tr></tbody></table></div>
+<pre>curl -X POST http://localhost:4000/api/push/unsubscribe -H 'content-type: application/json' -d '{"endpoint":"https://…"}'</pre>
+</article>
+
+<!-- simulate get -->
+<article class="card ep" id="ep-simulate-get">
+<h3><span class="badge get">GET</span>/api/matches/:id/simulate <span class="auth admin">Admin</span></h3>
+<p>The demo simulator's state, read from the database, so it is the same whichever instance answers.</p>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">401</span></td><td><code>unauthorized</code></td></tr>
+<tr><td><span class="status">403</span></td><td><code>forbidden</code> (fan token)</td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: bad id, or “Only the demo match is simulated.”</td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code></td></tr>
+<tr><td><span class="status">200</span></td><td><code>{ "status": { "running": true, "intervalMs": 2500, "edition": 3, "lastSeq": 412 } }</code><br><code>running</code> is false only while <code>matches.status</code> is <code>paused</code>; <code>edition</code> and <code>lastSeq</code> are <code>matches.edition</code> and <code>matches.last_seq</code></td></tr>
+</tbody></table></div>
+<pre>curl http://localhost:4000/api/matches/demo/simulate -H "authorization: Bearer $ADMIN_TOKEN"</pre>
+</article>
+
+<!-- simulate -->
+<article class="card ep" id="ep-simulate">
+<h3><span class="badge post">POST</span>/api/matches/:id/simulate <span class="auth admin">Admin</span></h3>
+<p>Controls the demo simulator. Only the <code>demo</code> match is simulated. With no body it bowls one ball immediately.</p>
+<h4>Body (optional)</h4>
+<div class="tw"><table><thead><tr><th scope="col">Field</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">action</th><td><code>ball</code> (default), <code>pause</code>, <code>resume</code> or <code>restart</code></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th scope="col">Action</th><th scope="col">Effect</th></tr></thead><tbody>
+<tr><th scope="row"><code>ball</code></th><td>Bowls one ball now on the instance that received the request (works while paused), returns it</td></tr>
+<tr><th scope="row"><code>pause</code> / <code>resume</code></th><td>Sets <code>matches.status</code> to <code>paused</code> / <code>live</code>. The leader's timer skips ticks while paused, so this works from any instance</td></tr>
+<tr><th scope="row"><code>restart</code></th><td>Voids unfinished overs and starts the next edition straight away; the leader notices the changed edition and reloads. It leaves the pause flag as it is, so a restart while paused stays paused</td></tr>
+</tbody></table></div>
+<h4>Responses (checked in this order)</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">Body</th></tr></thead><tbody>
+<tr><td><span class="status">401</span></td><td><code>unauthorized</code>: no or invalid token</td></tr>
+<tr><td><span class="status">403</span></td><td><code>forbidden</code>: token is a fan</td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: bad <code>:id</code></td></tr>
+<tr><td><span class="status">404</span></td><td><code>not_found</code>: unknown match</td></tr>
+<tr><td><span class="status">400</span></td><td><code>validation_error</code>: “Only the demo match is simulated.” (any other existing match id), or an unknown <code>action</code></td></tr>
+<tr><td><span class="status">200</span></td><td><code>ball</code>: <code>{ "ball": Ball, "status": Status }</code>; other actions: <code>{ "status": Status }</code><br><code>Status = { "running": true, "intervalMs": 2500, "edition": 3, "lastSeq": 412 }</code>, as in the GET above</td></tr>
+</tbody></table></div>
+<pre>curl -X POST http://localhost:4000/api/matches/demo/simulate \
+  -H "authorization: Bearer $ADMIN_TOKEN" -H 'content-type: application/json' \
+  -d '{"action":"pause"}'</pre>
+</article>
+
+<!-- ws -->
+<article class="card ep" id="ep-ws">
+<h3><span class="badge ws">WS</span>/ws?matchId=&amp;since= <span class="auth">No auth</span></h3>
+<p>One room per match. The socket receives everything broadcast for that match, from whichever instance produced it. Each socket remembers the highest ball <code>seq</code> it has been sent and never receives a ball at or below it again, so <code>seq</code> only ever increases per socket. With <code>since</code> it first replays missed balls with no gaps or duplicates (handshake in §4 Realtime). The server never reads client messages (max payload 4 KiB).</p>
+<h4>Query</h4>
+<div class="tw"><table><thead><tr><th scope="col">Name</th><th scope="col">Rules</th></tr></thead><tbody>
+<tr><th scope="row">matchId</th><td>required, non-empty, must exist</td></tr>
+<tr><th scope="row">since</th><td>optional integer ≥ 0 (the last <code>seq</code> the client has). Absent or empty = live balls only, no replay. <code>since=0</code> replays the whole stored history</td></tr>
+</tbody></table></div>
+<h4>Upgrade responses</h4>
+<div class="tw"><table><thead><tr><th scope="col">Status</th><th scope="col">When</th></tr></thead><tbody>
+<tr><td><span class="status">101</span></td><td>accepted</td></tr>
+<tr><td><span class="status">400</span></td><td>missing <code>matchId</code>, or <code>since</code> not a non-negative integer. Bare status line (<code>Connection: close</code>), no JSON body</td></tr>
+<tr><td><span class="status">404</span></td><td>unknown match (bare status line)</td></tr>
+</tbody></table></div>
+<p>An upgrade to any path other than <code>/ws</code> has its socket destroyed. If the match lookup throws, the socket is destroyed with no status.</p>
+<h4>Messages (server → client)</h4>
+<div class="tw"><table><thead><tr><th scope="col"><code>type</code></th><th scope="col">Payload</th><th scope="col">When</th></tr></thead><tbody>
+<tr><th scope="row"><code>ball</code></th><td>every <code>Ball</code> field, flat (<code>seq</code>, <code>over</code>, <code>score</code>, <code>commentary</code>, …)</td><td>replay, then each new ball after its transaction commits</td></tr>
+<tr><th scope="row"><code>commentary</code></th><td><code>{ matchId, ballSeq, text }</code></td><td>the AI line replaced a ball's template line (only if it passed the number check)</td></tr>
+<tr><th scope="row"><code>leaderboard</code></th><td><code>{ matchId, entries: LeaderboardEntry[] }</code> (top 10)</td><td>after each completed over</td></tr>
+<tr><th scope="row"><code>chat</code></th><td><code>{ id, matchId, user: {id, name}, text, ts }</code></td><td>an allowed chat message is stored</td></tr>
+<tr><th scope="row"><code>innings_summary</code></th><td>an <code>InningsSummary</code>, flat (<code>edition</code>, <code>innings</code>, <code>summary</code>, <code>highlights</code>, <code>source</code>, <code>ts</code>)</td><td>an innings summary is written (or re-written)</td></tr>
+</tbody></table></div>
+<p>There is no <code>hello</code> and no <code>error</code> message.</p>
+<pre>{ "type": "ball", "matchId": "demo", "seq": 41, "over": 7, "ballInOver": 5, "runsBat": 4, "isLegal": true,
+  "score": { "runs": 52, "wickets": 1, "legalBalls": 41, "overs": "6.5", "runRate": 7.61 },
+  "commentary": "FOUR! Mehta finds the gap and it races away.", "ts": "…", … }
+{ "type": "commentary", "matchId": "demo", "ballSeq": 41, "text": "Mehta leans into it and the rope barely notices." }</pre>
+<h4>Heartbeat and back-pressure</h4>
+<p>Every 25 s the server pings each socket; one that did not pong since the previous ping is terminated. A client whose send buffer exceeds 1 MB is terminated; it reconnects with its last <code>seq</code> and replays. If the replay query fails the socket is closed with code 1011.</p>
+<pre>npx wscat -c 'ws://localhost:4000/ws?matchId=demo&amp;since=0'</pre>
+</article>
+</section>
+
+<!-- 4 -->
+<section id="flow">
+<h2>4. Request flow</h2>
+<p>Each feature is a module: a routes file (the controller: parse input, call the service, shape the response) and a service (business logic and Drizzle queries). Cross-cutting pieces live in <code>lib/</code>.</p>
+
+<figure class="fig" id="fig-req"><div class="fig-scroll"><svg class="sv" viewBox="0 0 620 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="req-title" aria-label="Request flow: Client, Fastify, guard, route with zod parse, service, Drizzle, Postgres. HttpError thrown from guard, route or service goes to the error handler, which returns JSON with error and message."><title id="req-title">Request flow</title><defs><marker id="req-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="req-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="req-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><rect x="30" y="20" width="250" height="52" rx="8" class="b-navy"/><text x="155.0" y="42.0" class="t-hl" text-anchor="middle">Client</text><text x="155.0" y="59.0" class="t-w" text-anchor="middle">HTTP request, JSON body</text><rect x="30" y="104" width="250" height="52" rx="8" class="b-navy"/><text x="155.0" y="126.0" class="t-hl" text-anchor="middle">Fastify</text><text x="155.0" y="143.0" class="t-w" text-anchor="middle">routing · 16 KiB body limit</text><polyline points="155.0,72 155.0,102" class="ln" marker-end="url(#req-ah)"/><rect x="30" y="188" width="250" height="52" rx="8" class="b-navy"/><text x="155.0" y="210.0" class="t-hl" text-anchor="middle">Guard</text><text x="155.0" y="227.0" class="t-w" text-anchor="middle">requireAuth / requireRole</text><polyline points="155.0,156 155.0,186" class="ln" marker-end="url(#req-ah)"/><rect x="30" y="272" width="250" height="52" rx="8" class="b-navy"/><text x="155.0" y="294.0" class="t-hl" text-anchor="middle">Route (controller)</text><text x="155.0" y="311.0" class="t-w" text-anchor="middle">zod parse(): body, params, query</text><polyline points="155.0,240 155.0,270" class="ln" marker-end="url(#req-ah)"/><rect x="30" y="356" width="250" height="52" rx="8" class="b-navy"/><text x="155.0" y="378.0" class="t-hl" text-anchor="middle">Service</text><text x="155.0" y="395.0" class="t-w" text-anchor="middle">business logic</text><polyline points="155.0,324 155.0,354" class="ln" marker-end="url(#req-ah)"/><rect x="30" y="440" width="250" height="52" rx="8" class="b-navy"/><text x="155.0" y="462.0" class="t-hl" text-anchor="middle">Drizzle</text><text x="155.0" y="479.0" class="t-w" text-anchor="middle">typed query builder</text><polyline points="155.0,408 155.0,438" class="ln" marker-end="url(#req-ah)"/><rect x="30" y="524" width="250" height="52" rx="8" class="b-navy"/><text x="155.0" y="546.0" class="t-hl" text-anchor="middle">Postgres</text><text x="155.0" y="563.0" class="t-w" text-anchor="middle">pg pool, or PGlite in tests</text><polyline points="155.0,492 155.0,522" class="ln" marker-end="url(#req-ah)"/><rect x="350" y="188" width="250" height="220" rx="8" class="b-err"/><text x="475.0" y="217.5" class="t-err" text-anchor="middle">throw HttpError</text><text x="475.0" y="234.5" class="t-errs" text-anchor="middle">statusCode · code · message</text><text x="475.0" y="251.5" class="t-errs" text-anchor="middle">details?</text><text x="475.0" y="268.5" class="t-errs" text-anchor="middle"></text><text x="475.0" y="285.5" class="t-err" text-anchor="middle">Fastify error handler (app.ts)</text><text x="475.0" y="302.5" class="t-errs" text-anchor="middle">replies with JSON</text><text x="475.0" y="319.5" class="t-err" text-anchor="middle">{ error, message, details? }</text><text x="475.0" y="336.5" class="t-errs" text-anchor="middle">+ Retry-After on 429</text><text x="475.0" y="353.5" class="t-errs" text-anchor="middle">Fastify 4xx → bad_request,</text><text x="475.0" y="370.5" class="t-errs" text-anchor="middle">payload_too_large, …</text><text x="475.0" y="387.5" class="t-errs" text-anchor="middle">anything else → 500</text><polyline points="282,214.0 348,214.0" class="ln ln-e" marker-end="url(#req-ahe)"/><text x="288" y="208.0" class="t-err" text-anchor="start">401 · 403</text><polyline points="282,298.0 348,298.0" class="ln ln-e" marker-end="url(#req-ahe)"/><text x="288" y="292.0" class="t-err" text-anchor="start">400</text><polyline points="282,382.0 348,382.0" class="ln ln-e" marker-end="url(#req-ahe)"/><text x="288" y="376.0" class="t-err" text-anchor="start">404 · 409 · 422 · 429</text><text x="360" y="460" class="t-m" text-anchor="start">solid = normal path</text><text x="360" y="480" class="t-err" text-anchor="start">dashed red = error path</text><text x="360" y="500" class="t-m" text-anchor="start">success: route replies 200 / 201</text></svg></div><figcaption>A request passes down the left column; any step can throw <code>HttpError</code>, and the dashed red branch shows how it reaches the client as <code>{ error, message }</code>.</figcaption></figure>
+
+<h3>How errors become JSON</h3>
+<p><code>HttpError(statusCode, code, message, details?)</code> is thrown from guards, <code>parse()</code> and services, with helpers <code>badRequest</code>, <code>unauthorized</code>, <code>forbidden</code>, <code>notFound</code>, <code>conflict</code>, <code>tooManyRequests</code>, plus <code>isUniqueViolation</code> (Postgres 23505). The handler in <code>app.ts</code> maps it to <code>{ error: code, message, details }</code> with the status, adding <code>Retry-After</code> when <code>details.retryAfter</code> is set. Fastify's own 4xx errors become <code>payload_too_large</code> (413), <code>unsupported_media_type</code> (415) or <code>bad_request</code> (other 4xx); anything else is logged and returned as a generic 500. Unknown paths hit the not-found handler (JSON 404 for <code>/api/*</code> and <code>/ws*</code>; otherwise <code>index.html</code> if the web build exists; in production a warning is logged at start-up if the build is missing).</p>
+
+<h3>Guards</h3>
+<p><code>requireAuth(tokens)</code> reads <code>Authorization: Bearer …</code>, verifies the JWT (HS256, issuer <code>krikbuzz</code>) and sets <code>req.user = { sub, role, name }</code>. <code>requireRole(tokens, ...roles)</code> runs that, then 403s if the role is not listed. Roles are checked on the server only. Guards are attached as route <code>preHandler</code>s.</p>
+
+<h3>Walk-through: signup</h3>
+<ol>
+<li><code>POST /api/auth/signup</code> reaches the route in <code>auth.routes.ts</code>. No guard.</li>
+<li><code>limiters.passwordWork.hit(ip)</code>: more than 120 attempts a minute from one IP throws 429, because every signup costs a bcrypt hash. This runs before validation.</li>
+<li><code>parse(SignupBody, req.body)</code> trims and lower-cases the email and checks lengths; failure throws a 400.</li>
+<li>The password is checked for 8+ characters and at most 72 UTF-8 bytes.</li>
+<li><code>auth.signup()</code> hashes the password (bcrypt, cost 10) and inserts the row with <code>role: 'fan'</code>, whatever the client sent. There is no pre-check query.</li>
+<li>If the insert hits the unique email index (Postgres 23505, via <code>isUniqueViolation</code>), it throws 409 <code>email_taken</code>.</li>
+<li><code>issue()</code> signs a JWT (<code>sub</code>=user id, <code>role</code>, <code>name</code>, expiry from <code>JWT_EXPIRES_IN</code>) and returns <code>{ token, user }</code>; the route replies 201.</li>
+</ol>
+
+<figure class="fig" id="fig-signup"><div class="fig-scroll"><svg class="sv" viewBox="0 0 940 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="signup-title" aria-label="Signup sequence between Client, Route, AuthService, DB and TokenService. A per-IP bcrypt limiter runs first, then validation, then the insert with the 409 unique violation branch and the 201 success branch."><title id="signup-title">Signup sequence</title><defs><marker id="signup-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="signup-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="signup-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><line x1="90" y1="46" x2="90" y2="652" class="life"/><line x1="290" y1="46" x2="290" y2="652" class="life"/><line x1="490" y1="46" x2="490" y2="652" class="life"/><line x1="690" y1="46" x2="690" y2="652" class="life"/><line x1="850" y1="46" x2="850" y2="652" class="life"/><rect x="20.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="90" y="32" class="t-hl" text-anchor="middle">Client</text><rect x="220.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="290" y="32" class="t-hl" text-anchor="middle">Route</text><rect x="420.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="490" y="32" class="t-hl" text-anchor="middle">AuthService</text><rect x="620.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="690" y="32" class="t-hl" text-anchor="middle">DB</text><rect x="780.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="850" y="32" class="t-hl" text-anchor="middle">TokenService</text><polyline points="90,82 288,82" class="ln" marker-end="url(#signup-ah)"/><text x="190.0" y="76" class="t-d" text-anchor="middle">POST /api/auth/signup</text><polyline points="290,108 322,108 322,126 292,126" class="ln" marker-end="url(#signup-ah)"/><text x="330" y="117" class="t-d" text-anchor="start">passwordWork.hit(ip)</text><text x="330" y="133" class="t-d" text-anchor="start">120/min, else 429</text><polyline points="290,154 322,154 322,172 292,172" class="ln" marker-end="url(#signup-ah)"/><text x="330" y="163" class="t-d" text-anchor="start">zod parse → 400</text><polyline points="290,206 488,206" class="ln" marker-end="url(#signup-ah)"/><text x="390.0" y="200" class="t-d" text-anchor="middle">signup(input)</text><polyline points="490,230 522,230 522,248 492,248" class="ln" marker-end="url(#signup-ah)"/><text x="530" y="239" class="t-d" text-anchor="start">bcrypt.hash (cost 10)</text><polyline points="490,286 688,286" class="ln" marker-end="url(#signup-ah)"/><text x="590.0" y="280" class="t-d" text-anchor="middle">INSERT users (role = fan)</text><rect x="20" y="308" width="900" height="338" rx="4" class="frame"/><rect x="20" y="308" width="37" height="20" class="frame-tag"/><text x="28" y="322" class="t-tag" text-anchor="start">alt</text><line x1="20" y1="450" x2="920" y2="450" class="ln-d2"/><text x="28" y="465" class="t-tag2" text-anchor="start">else  inserted</text><polyline points="690,356 492,356" class="ln ln-d" marker-end="url(#signup-ahg)"/><text x="590.0" y="350" class="t-d" text-anchor="middle">error 23505 (unique email)</text><polyline points="490,394 292,394" class="ln ln-e" marker-end="url(#signup-ahe)"/><text x="390.0" y="388" class="t-err" text-anchor="middle">conflict 409 email_taken</text><polyline points="290,432 92,432" class="ln ln-e" marker-end="url(#signup-ahe)"/><text x="190.0" y="426" class="t-err" text-anchor="middle">409 { error, message }</text><polyline points="690,498 492,498" class="ln ln-d" marker-end="url(#signup-ahg)"/><text x="590.0" y="492" class="t-d" text-anchor="middle">row (id, role, name)</text><polyline points="490,536 848,536" class="ln" marker-end="url(#signup-ah)"/><text x="670.0" y="530" class="t-d" text-anchor="middle">sign({ sub, role, name })</text><polyline points="850,574 492,574" class="ln ln-d" marker-end="url(#signup-ahg)"/><text x="670.0" y="568" class="t-d" text-anchor="middle">JWT (HS256)</text><polyline points="490,612 292,612" class="ln" marker-end="url(#signup-ah)"/><text x="390.0" y="606" class="t-d" text-anchor="middle">{ token, user }</text><polyline points="290,636 92,636" class="ln" marker-end="url(#signup-ah)"/><text x="190.0" y="630" class="t-d" text-anchor="middle">201 { token, user }</text></svg></div><figcaption>Signup has no pre-check query: the insert is attempted and the unique index on <code>users.email</code> decides, so racing signups get one 201 and one 409. The role is always <code>fan</code>. The per-IP <code>passwordWork</code> limiter runs before the body is even validated, because every signup costs a bcrypt hash.</figcaption></figure>
+<h3>Walk-through: login</h3>
+<ol>
+<li>Route parses the body (400 on failure).</li>
+<li><code>passwordWork.hit(ip)</code> (120 per minute per IP, every attempt) throws 429 when exceeded.</li>
+<li>The failed-login limiter is <em>checked</em> for <code>ip:email</code>; if 10 failures are already recorded in the last 60 s it throws 429 with <code>Retry-After</code>.</li>
+<li><code>auth.login()</code> finds the user, then runs <code>bcrypt.compare</code> against the user's hash, or against <code>DUMMY_HASH</code> if there is none, so timing does not reveal which emails exist.</li>
+<li>Missing user or mismatch: 401 <code>invalid_credentials</code>, and the route records a failed attempt in the failed-login limiter. Successful logins are never recorded. Otherwise the same <code>issue()</code> as signup returns 200 with <code>{ token, user }</code>.</li>
+</ol>
+
+<figure class="fig" id="fig-login"><div class="fig-scroll"><svg class="sv" viewBox="0 0 940 830" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="login-title" aria-label="Login sequence between Client, Route, AuthService, DB and TokenService. The body is validated, then a per-IP bcrypt limiter and the failed-login limiter are checked before the password; a failure is recorded only on invalid credentials, and ten failures lead to 429."><title id="login-title">Login sequence</title><defs><marker id="login-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="login-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="login-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><line x1="90" y1="46" x2="90" y2="822" class="life"/><line x1="290" y1="46" x2="290" y2="822" class="life"/><line x1="490" y1="46" x2="490" y2="822" class="life"/><line x1="690" y1="46" x2="690" y2="822" class="life"/><line x1="850" y1="46" x2="850" y2="822" class="life"/><rect x="20.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="90" y="32" class="t-hl" text-anchor="middle">Client</text><rect x="220.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="290" y="32" class="t-hl" text-anchor="middle">Route</text><rect x="420.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="490" y="32" class="t-hl" text-anchor="middle">AuthService</text><rect x="620.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="690" y="32" class="t-hl" text-anchor="middle">DB</text><rect x="780.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="850" y="32" class="t-hl" text-anchor="middle">TokenService</text><polyline points="90,82 288,82" class="ln" marker-end="url(#login-ah)"/><text x="190.0" y="76" class="t-d" text-anchor="middle">POST /api/auth/login</text><polyline points="290,108 322,108 322,126 292,126" class="ln" marker-end="url(#login-ah)"/><text x="330" y="117" class="t-d" text-anchor="start">zod parse → 400</text><polyline points="290,150 322,150 322,168 292,168" class="ln" marker-end="url(#login-ah)"/><text x="330" y="159" class="t-d" text-anchor="start">passwordWork.hit(ip)</text><text x="330" y="175" class="t-d" text-anchor="start">120/min, else 429</text><polyline points="290,198 322,198 322,216 292,216" class="ln" marker-end="url(#login-ah)"/><text x="330" y="207" class="t-d" text-anchor="start">limiter.check(key)</text><rect x="20" y="232" width="900" height="80" rx="4" class="frame"/><rect x="20" y="232" width="107" height="20" class="frame-tag"/><text x="28" y="246" class="t-tag" text-anchor="start">alt  wait &gt; 0</text><line x1="20" y1="276" x2="920" y2="276" class="ln-d2"/><text x="28" y="291" class="t-tag2" text-anchor="start">else  not limited, continue</text><polyline points="290,262 92,262" class="ln ln-e" marker-end="url(#login-ahe)"/><text x="190.0" y="256" class="t-err" text-anchor="middle">429 + Retry-After</text><polyline points="290,342 488,342" class="ln" marker-end="url(#login-ah)"/><text x="390.0" y="336" class="t-d" text-anchor="middle">login(body)</text><polyline points="490,382 688,382" class="ln" marker-end="url(#login-ah)"/><text x="590.0" y="376" class="t-d" text-anchor="middle">SELECT user by email</text><polyline points="690,420 492,420" class="ln ln-d" marker-end="url(#login-ahg)"/><text x="590.0" y="414" class="t-d" text-anchor="middle">user | none</text><polyline points="490,442 522,442 522,460 492,460" class="ln" marker-end="url(#login-ah)"/><text x="530" y="451" class="t-d" text-anchor="start">bcrypt.compare</text><text x="530" y="467" class="t-d" text-anchor="start">(dummy hash if none)</text><rect x="20" y="496" width="900" height="316" rx="4" class="frame"/><rect x="20" y="496" width="226" height="20" class="frame-tag"/><text x="28" y="510" class="t-tag" text-anchor="start">alt  no user or wrong password</text><line x1="20" y1="654" x2="920" y2="654" class="ln-d2"/><text x="28" y="669" class="t-tag2" text-anchor="start">else  correct password</text><polyline points="490,542 292,542" class="ln ln-e" marker-end="url(#login-ahe)"/><text x="390.0" y="536" class="t-err" text-anchor="middle">401 invalid_credentials</text><polyline points="290,556 322,556 322,574 292,574" class="ln ln-e" marker-end="url(#login-ahe)"/><text x="330" y="565" class="t-err" text-anchor="start">limiter.hit(key)</text><polyline points="290,630 92,630" class="ln ln-e" marker-end="url(#login-ahe)"/><text x="190.0" y="624" class="t-err" text-anchor="middle">401 { error, message }</text><polyline points="490,700 848,700" class="ln" marker-end="url(#login-ah)"/><text x="670.0" y="694" class="t-d" text-anchor="middle">sign({ sub, role, name })</text><polyline points="850,738 492,738" class="ln ln-d" marker-end="url(#login-ahg)"/><text x="670.0" y="732" class="t-d" text-anchor="middle">JWT (HS256)</text><polyline points="490,776 292,776" class="ln" marker-end="url(#login-ah)"/><text x="390.0" y="770" class="t-d" text-anchor="middle">{ token, user }</text><polyline points="290,802 92,802" class="ln" marker-end="url(#login-ah)"/><text x="190.0" y="796" class="t-d" text-anchor="middle">200 { token, user }</text></svg></div><figcaption>The failed-login limiter (<code>ip:email</code>, 10 per 60 s) is only <em>checked</em> before the password is verified, and a failure is <em>recorded</em> only on <code>invalid_credentials</code>, so successful logins never count. Unknown email and wrong password give the same 401 and take the same time. The separate per-IP <code>passwordWork</code> cap (120 per minute) counts every attempt.</figcaption></figure>
+<h3>AppContext and module registration</h3>
+<p><code>createServer()</code> (<code>server.ts</code>) creates the DB handle, runs migrations and the seed under the startup lock, connects Redis if <code>REDIS_URL</code> is set, calls <code>buildApp()</code>, then elects the simulator leader. <code>buildApp()</code> builds every service once and returns <code>{ app, ctx }</code>:</p>
+<pre>bus         = createBus(redis)                       // local, or Redis pub/sub
+matches     = createMatchService(db)
+hub         = attachHub(app.server, { bus, matchExists, ballsSince, onError })
+llm         = createLlm(config)
+predictions = createPredictionService(db, matches)
+limiters    = { passwordWork: 120/min, failedLogins: 10/min, subscribe: 10/min,
+                chat: 5/10 s, ask: 20/min }                          // memory or Redis
+summaries   = createSummaryService({ db, matches, llm, hub })
+push        = createPushService(db, config)
+commentator = createCommentator({ db, hub, llm, nameOf, distributed: bus.distributed })
+ctx = { config, db, tokens, llm, hub, limiters, matches, predictions, summaries, push,
+        auth:      createAuthService(db, tokens),
+        chat:      createChatService({ db, hub, matches, limiter: limiters.chat, moderate }),
+        ask:       createAskService(matches, llm),
+        simulator: createSimulator({ db, hub, predictions, config, log, onBall }) }
+
+const MODULES = [healthRoutes, authRoutes, matchRoutes, predictionRoutes, chatRoutes, aiRoutes, pushRoutes];
+for (const register of MODULES) await app.register(async (scope) => register(scope, ctx));</pre>
+<p>A module is <code>(app, ctx) =&gt; Promise&lt;void&gt;</code>: it destructures the services it needs from <code>ctx</code>, declares routes and attaches guards built from <code>ctx.tokens</code>. Services receive their collaborators as arguments rather than importing globals, so tests build a full server on in-memory PGlite and can swap the LLM, and the scale tests swap in a fake Redis. Adding a feature means writing a module and appending it to <code>MODULES</code>. <code>stop()</code> shuts down in order: leader election, simulator, hub, HTTP, Redis, database.</p>
+<p><b>Startup lock.</b> Migrate and seed run inside <code>handle.withStartupLock()</code>. On Postgres it takes an advisory lock (<code>pg_advisory_lock</code>) on one pooled connection and releases it afterwards, so instances booting together migrate and seed one at a time. On PGlite it is a no-op (single process).</p>
+<p><b>Redis is optional.</b> <code>lib/redis.ts</code> opens two connections (commands, and a dedicated subscriber) only when <code>REDIS_URL</code> is set. It backs three things: the event <b>bus</b> (<code>lib/bus.ts</code>), the <b>rate limiters</b> (<code>lib/rateLimit.ts</code>, a Lua sliding window) and the simulator <b>leader lock</b> (<code>lib/leader.ts</code>). Without it all three run in memory in the one instance.</p>
+
+<h3 id="realtime">Realtime</h3>
+<p>Only the simulator writes balls, and only on the leader instance. It drives the always-live <code>demo</code> match; the hub fans messages out to sockets through the bus.</p>
+
+<h4>Recording a ball</h4>
+<figure class="fig" id="fig-ball"><div class="fig-scroll"><svg class="sv" viewBox="0 0 700 1010" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ball-title" aria-label="Ball recording: simulator tick, planDelivery, advance, then one database transaction that allocates seq by compare-and-set, inserts the ball, locks the over, scores the over if completed and voids unfinished overs if the innings ended; a stale state reloads and retries up to five times. After commit the ball is broadcast on the bus, then a background onBall hook runs AI commentary, summary and push, and a background leaderboard broadcast runs if the over completed."><title id="ball-title">Ball recording</title><defs><marker id="ball-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="ball-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="ball-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><rect x="40" y="14" width="340" height="52" rx="8" class="b-navy"/><text x="210.0" y="36.0" class="t-hl" text-anchor="middle">Simulator tick</text><text x="210.0" y="53.0" class="t-w" text-anchor="middle">leader timer, or admin POST simulate</text><polyline points="210.0,68 210.0,92" class="ln" marker-end="url(#ball-ah)"/><rect x="40" y="94" width="340" height="52" rx="8" class="b-navy"/><text x="210.0" y="116.0" class="t-hl" text-anchor="middle">planDelivery(state, rng)</text><text x="210.0" y="133.0" class="t-w" text-anchor="middle">inside the serial queue; skips if paused</text><polyline points="210.0,148 210.0,172" class="ln" marker-end="url(#ball-ah)"/><rect x="40" y="174" width="340" height="52" rx="8" class="b-navy"/><text x="210.0" y="196.0" class="t-hl" text-anchor="middle">advance(state, delivery)</text><text x="210.0" y="213.0" class="t-w" text-anchor="middle">score, strike, batter in, end of over</text><polyline points="210.0,228 210.0,252" class="ln" marker-end="url(#ball-ah)"/><rect x="26" y="254" width="368" height="378" rx="12" class="txn"/><text x="34" y="275" class="t-tag" text-anchor="start">ONE DATABASE TRANSACTION</text><rect x="44" y="290" width="332" height="50" rx="8" class="b-white"/><text x="210.0" y="311.0" class="t-h" text-anchor="middle">1  compare-and-set seq</text><text x="210.0" y="328.0" class="t-m" text-anchor="middle">last_seq + 1 WHERE last_seq = ours</text><rect x="44" y="356" width="332" height="50" rx="8" class="b-white"/><text x="210.0" y="377.0" class="t-h" text-anchor="middle">2  insert ball</text><text x="210.0" y="394.0" class="t-m" text-anchor="middle">score after the ball + template line</text><polyline points="210.0,340 210.0,354" class="ln" marker-end="url(#ball-ah)"/><rect x="44" y="422" width="332" height="50" rx="8" class="b-white"/><text x="210.0" y="443.0" class="t-h" text-anchor="middle">3  lockOver</text><text x="210.0" y="460.0" class="t-m" text-anchor="middle">upsert overs row → 'locked'</text><polyline points="210.0,406 210.0,420" class="ln" marker-end="url(#ball-ah)"/><rect x="44" y="488" width="332" height="50" rx="8" class="b-dash"/><text x="210.0" y="509.0" class="t-h" text-anchor="middle">4  scoreOver</text><text x="210.0" y="526.0" class="t-m" text-anchor="middle">only if the over completed</text><polyline points="210.0,472 210.0,486" class="ln" marker-end="url(#ball-ah)"/><rect x="44" y="554" width="332" height="50" rx="8" class="b-dash"/><text x="210.0" y="575.0" class="t-h" text-anchor="middle">5  voidUnfinishedOvers</text><text x="210.0" y="592.0" class="t-m" text-anchor="middle">only if the innings ended</text><polyline points="210.0,538 210.0,552" class="ln" marker-end="url(#ball-ah)"/><polyline points="210.0,632 210.0,654" class="ln" marker-end="url(#ball-ah)"/><rect x="40" y="656" width="340" height="40" rx="8" class="b-lime"/><text x="210.0" y="680.5" class="t-h" text-anchor="middle">COMMIT</text><polyline points="210.0,698 210.0,720" class="ln" marker-end="url(#ball-ah)"/><rect x="40" y="722" width="340" height="44" rx="8" class="b-navy"/><text x="210.0" y="740.0" class="t-hl" text-anchor="middle">broadcast { type: ball }</text><text x="210.0" y="757.0" class="t-w" text-anchor="middle">bus → every instance → its sockets</text><polyline points="210.0,768 210.0,790" class="ln ln-g" marker-end="url(#ball-ahg)"/><rect x="40" y="792" width="340" height="62" rx="8" class="b-dash"/><text x="210.0" y="810.5" class="t-h" text-anchor="middle">onBall hook (background)</text><text x="210.0" y="827.5" class="t-m" text-anchor="middle">AI commentary · innings summary</text><text x="210.0" y="844.5" class="t-m" text-anchor="middle">wicket push, never awaited</text><polyline points="210.0,856 210.0,878" class="ln ln-g" marker-end="url(#ball-ahg)"/><rect x="40" y="880" width="340" height="62" rx="8" class="b-dash"/><text x="210.0" y="898.5" class="t-h" text-anchor="middle">leaderboard broadcast (background)</text><text x="210.0" y="915.5" class="t-m" text-anchor="middle">only if the over completed</text><text x="210.0" y="932.5" class="t-m" text-anchor="middle">top 10, cache bypassed</text><rect x="440" y="290" width="240" height="110" rx="8" class="b-err"/><text x="560.0" y="324.0" class="t-err" text-anchor="middle">no row matched: StaleState</text><text x="560.0" y="341.0" class="t-errs" text-anchor="middle">another writer moved the match;</text><text x="560.0" y="358.0" class="t-errs" text-anchor="middle">rollback, reload state from the</text><text x="560.0" y="375.0" class="t-errs" text-anchor="middle">stored balls, retry (max 5)</text><polyline points="382,340 438,340" class="ln ln-e" marker-end="url(#ball-ahe)"/><rect x="440" y="430" width="240" height="90" rx="8" class="b-note"/><text x="560.0" y="454.0" class="t-h" text-anchor="middle">serialised</text><text x="560.0" y="471.0" class="t-m" text-anchor="middle">bowl(), restart() and the</text><text x="560.0" y="488.0" class="t-m" text-anchor="middle">timer tick use one queue;</text><text x="560.0" y="505.0" class="t-m" text-anchor="middle">stop() ends older ticks</text><rect x="440" y="722" width="240" height="70" rx="8" class="b-note"/><text x="560.0" y="744.5" class="t-h" text-anchor="middle">after commit</text><text x="560.0" y="761.5" class="t-m" text-anchor="middle">replay never misses a</text><text x="560.0" y="778.5" class="t-m" text-anchor="middle">ball a live client saw</text></svg></div><figcaption>Everything in the tinted box commits or rolls back together; broadcasts happen only after COMMIT. Dashed boxes are conditional or best-effort. Only the elected leader instance runs the timer, and a restart leaves a pause in place.</figcaption></figure>
+<ol>
+<li><b>Serialised.</b> <code>bowl()</code>, <code>restart()</code> and every timer tick run through one promise chain, so the timer and the admin endpoint never bowl at the same moment. The paused check happens inside that chain, and <code>start()</code> / <code>stop()</code> bump a generation counter so a tick from an older timer does nothing. The next tick is scheduled after the previous ball finished, aiming for the configured interval.</li>
+<li><b>Engine</b> (<code>engine.ts</code>, pure). <code>planDelivery(state, rng)</code> picks the ball from phase-weighted tables (powerplay, middle, death): runs 0–6, wides, no-balls, byes, leg-byes and wickets (caught, bowled, lbw, run out, stumped), using only the seedable RNG (mulberry32; <code>DEMO_SEED</code>), never the clock. <code>advance(state, delivery)</code> applies the shared scoreboard fold, rotates strike, brings in the next batter after a wicket, and detects end of over, innings and match. Innings 2 chases <code>runs + 1</code>.</li>
+<li><b>Bowlers.</b> Each side's last five players bowl in rotation (<code>(over − 1) mod 5</code>): nobody bowls two overs running, and nobody more than a fifth of the overs.</li>
+<li><b>Transaction.</b> (a) a <b>compare-and-set</b>: <code>UPDATE matches SET last_seq = last_seq + 1 WHERE last_seq = &lt;ours&gt; AND edition = &lt;ours&gt; RETURNING</code> allocates <code>seq</code>. If no row matches, another writer (a second instance, an admin call, a new edition) moved the match since this state was built: the transaction rolls back with <code>StaleState</code>, the simulator reloads its state from the stored balls and tries again, up to 5 times; (b) insert the ball with its template commentary line and the score after it; (c) <code>lockOver</code> upserts the over to <code>locked</code> (the row a concurrent prediction waits on); (d) if the over completed, <code>scoreOver</code> scores its predictions (10 / 3 / 0, only rows still unscored); (e) if the innings ended, <code>voidUnfinishedOvers</code> voids the rest.</li>
+<li><b>Broadcast after commit.</b> <code>hub.broadcast()</code> publishes to the bus; every instance's hub delivers the message to its own sockets. The <code>ball</code> goes out only once the data is durable, so a replay can never miss a ball a live client saw. </li>
+<li><b><code>onBall</code> hook.</b> After the broadcast the simulator calls a hook that is never awaited: it starts AI commentary, writes the innings summary when the innings ended, and sends wicket push notifications. A slow LLM or push service cannot delay the next ball, and a failure there never loses the ball.</li>
+<li><b>Leaderboard.</b> After a completed over the top 10 is queried again with the 2 s cache bypassed and broadcast as a <code>leaderboard</code> message, also in the background.</li>
+</ol>
+
+<h4>Prediction locking</h4>
+<p>A prediction and the first ball of an over can race. Both touch the same <code>overs</code> row, and Postgres' row lock decides who goes first, so a prediction either commits before the over locks or is refused after it.</p>
+<figure class="fig" id="fig-race"><div class="fig-scroll"><svg class="sv" viewBox="0 0 900 810" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="race-title" aria-label="Two orderings of a prediction transaction and a ball transaction. If the prediction takes the shared lock on the matches row first, the ball waits and the result is 201. If the ball transaction updates the matches row first, the prediction waits, then re-reads the live state, sees the over has started, and gets 409 prediction_locked."><title id="race-title">Prediction locking race</title><defs><marker id="race-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="race-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="race-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><text x="220.0" y="22" class="t-h" text-anchor="middle">Prediction transaction</text><text x="680.0" y="22" class="t-h" text-anchor="middle">Ball transaction (simulator)</text><rect x="10" y="34" width="880" height="402" rx="10" class="frame"/><text x="24" y="58" class="t-h" text-anchor="start">Ordering A: the prediction takes the matches-row lock first</text><rect x="30" y="74" width="380" height="38" rx="8" class="b-lime"/><text x="220.0" y="97.5" class="t-h" text-anchor="middle">SELECT matches … FOR SHARE  (held to COMMIT)</text><rect x="30" y="124" width="380" height="38" rx="8" class="b-white"/><text x="220.0" y="147.5" class="t-h" text-anchor="middle">live state: the over is still ahead  OK</text><rect x="490" y="124" width="380" height="38" rx="8" class="b-dash"/><text x="680.0" y="147.5" class="t-h" text-anchor="middle">CAS UPDATE matches: waits for the share lock</text><rect x="30" y="174" width="380" height="38" rx="8" class="b-white"/><text x="220.0" y="197.5" class="t-h" text-anchor="middle">upsert overs 'open', SELECT … FOR UPDATE</text><rect x="490" y="174" width="380" height="38" rx="8" class="b-dash"/><text x="680.0" y="197.5" class="t-h" text-anchor="middle">waits for the share lock</text><rect x="30" y="224" width="380" height="38" rx="8" class="b-white"/><text x="220.0" y="247.5" class="t-h" text-anchor="middle">INSERT prediction</text><rect x="490" y="224" width="380" height="38" rx="8" class="b-dash"/><text x="680.0" y="247.5" class="t-h" text-anchor="middle">waits for the share lock</text><rect x="30" y="274" width="380" height="38" rx="8" class="b-white"/><text x="220.0" y="297.5" class="t-h" text-anchor="middle">COMMIT  (locks released)</text><rect x="490" y="274" width="380" height="38" rx="8" class="b-dash"/><text x="680.0" y="297.5" class="t-h" text-anchor="middle">waits for the share lock</text><rect x="30" y="324" width="380" height="38" rx="8" class="b-lime"/><text x="220.0" y="347.5" class="t-h" text-anchor="middle">201 { prediction }</text><rect x="490" y="324" width="380" height="38" rx="8" class="b-white"/><text x="680.0" y="347.5" class="t-h" text-anchor="middle">CAS proceeds, ball inserted, over 'locked', COMMIT</text><polyline points="220.0,112 220.0,122" class="ln" marker-end="url(#race-ah)"/><polyline points="220.0,162 220.0,172" class="ln" marker-end="url(#race-ah)"/><polyline points="220.0,212 220.0,222" class="ln" marker-end="url(#race-ah)"/><polyline points="220.0,262 220.0,272" class="ln" marker-end="url(#race-ah)"/><polyline points="220.0,312 220.0,322" class="ln" marker-end="url(#race-ah)"/><polyline points="680.0,162 680.0,172" class="ln" marker-end="url(#race-ah)"/><polyline points="680.0,212 680.0,222" class="ln" marker-end="url(#race-ah)"/><polyline points="680.0,262 680.0,272" class="ln" marker-end="url(#race-ah)"/><polyline points="680.0,312 680.0,322" class="ln" marker-end="url(#race-ah)"/><rect x="30" y="376" width="840" height="42" rx="8" class="b-lime"/><text x="450.0" y="401.5" class="t-h" text-anchor="middle">Outcome: 201. The prediction committed before the ball transaction could start.</text><rect x="10" y="444" width="880" height="352" rx="10" class="frame"/><text x="24" y="468" class="t-h" text-anchor="start">Ordering B: the ball transaction updates the matches row first</text><rect x="490" y="484" width="380" height="38" rx="8" class="b-lime"/><text x="680.0" y="507.5" class="t-h" text-anchor="middle">CAS UPDATE matches  (row lock held)</text><rect x="30" y="534" width="380" height="38" rx="8" class="b-dash"/><text x="220.0" y="557.5" class="t-h" text-anchor="middle">SELECT matches … FOR SHARE: waits</text><rect x="490" y="534" width="380" height="38" rx="8" class="b-white"/><text x="680.0" y="557.5" class="t-h" text-anchor="middle">insert ball, lockOver → 'locked'</text><rect x="30" y="584" width="380" height="38" rx="8" class="b-dash"/><text x="220.0" y="607.5" class="t-h" text-anchor="middle">waits for the ball transaction</text><rect x="490" y="584" width="380" height="38" rx="8" class="b-white"/><text x="680.0" y="607.5" class="t-h" text-anchor="middle">COMMIT  (locks released)</text><rect x="30" y="634" width="380" height="38" rx="8" class="b-white"/><text x="220.0" y="657.5" class="t-h" text-anchor="middle">re-reads the last ball: over has started</text><rect x="30" y="684" width="380" height="38" rx="8" class="b-err"/><text x="220.0" y="707.5" class="t-err" text-anchor="middle">over &lt; live.nextOver  → throw conflict</text><polyline points="220.0,572 220.0,582" class="ln" marker-end="url(#race-ah)"/><polyline points="220.0,622 220.0,632" class="ln" marker-end="url(#race-ah)"/><polyline points="220.0,672 220.0,682" class="ln" marker-end="url(#race-ah)"/><polyline points="680.0,522 680.0,532" class="ln" marker-end="url(#race-ah)"/><polyline points="680.0,572 680.0,582" class="ln" marker-end="url(#race-ah)"/><rect x="30" y="736" width="840" height="42" rx="8" class="b-err"/><text x="450.0" y="753.0" class="t-err" text-anchor="middle">Outcome: 409 prediction_locked ("Predictions are open for innings X, over Y onwards."),</text><text x="450.0" y="770.0" class="t-errs" text-anchor="middle">rolled back, no prediction row is inserted.</text></svg></div><figcaption>The live state is validated <em>inside</em> the prediction transaction, after a shared lock on the <code>matches</code> row that waits for any ball being recorded (that transaction updates the same row first). The row lock on <code>overs</code> (<code>FOR UPDATE</code>, status must be <code>open</code>) remains as a second guard and gives “Over N has already started.”</figcaption></figure>
+<h4>Restart, new editions and recovery</h4>
+<ul>
+<li>When the second innings ends, the next <code>bowl()</code> starts a new edition automatically; the <code>restart</code> action does the same on demand. In one transaction it voids <code>open</code> / <code>locked</code> overs, bumps <code>matches.edition</code>, sets <code>format_overs = DEMO_OVERS</code>, and deletes balls older than the previous edition. It leaves <code>matches.status</code> alone, so a restart keeps a pause.</li>
+<li>The simulator rebuilds its state by replaying <code>advance</code> over the stored balls of the current edition (<code>load()</code>) whenever it has none (first ball after a process restart) or <code>matches.last_seq</code> or the edition differs from what it last wrote (another writer, or a new leader taking over), and again if the compare-and-set loses a race. The engine is deterministic given the deliveries, so the match carries on where it stopped.</li>
+<li>Pause and resume are stored in <code>matches.status</code> (<code>paused</code> / <code>live</code>), so they hold across instances and restarts.</li>
+</ul>
+
+<h4>Replay handshake on <code>/ws</code></h4>
+<figure class="fig" id="fig-replay"><div class="fig-scroll"><svg class="sv" viewBox="0 0 900 650" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="replay-title" aria-label="Reconnect replay between Client, Hub, MatchService and database, and Simulator. The socket joins in backlog mode, live ball N+5 is buffered, stored balls N+1 to N+4 are sent, the backlog is flushed with send skipping any seq at or below the socket last seq, and the socket goes live."><title id="replay-title">WebSocket reconnect replay sequence</title><defs><marker id="replay-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="replay-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="replay-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><line x1="90" y1="46" x2="90" y2="642" class="life"/><line x1="340" y1="46" x2="340" y2="642" class="life"/><line x1="600" y1="46" x2="600" y2="642" class="life"/><line x1="810" y1="46" x2="810" y2="642" class="life"/><rect x="15.0" y="8" width="150" height="38" rx="8" class="b-navy"/><text x="90" y="32" class="t-hl" text-anchor="middle">Client</text><rect x="265.0" y="8" width="150" height="38" rx="8" class="b-navy"/><text x="340" y="32" class="t-hl" text-anchor="middle">Hub</text><rect x="525.0" y="8" width="150" height="38" rx="8" class="b-navy"/><text x="600" y="32" class="t-hl" text-anchor="middle">MatchService / DB</text><rect x="735.0" y="8" width="150" height="38" rx="8" class="b-navy"/><text x="810" y="32" class="t-hl" text-anchor="middle">Simulator</text><rect x="334" y="150" width="12" height="370" class="bar"/><polyline points="90,82 338,82" class="ln" marker-end="url(#replay-ah)"/><text x="215.0" y="76" class="t-d" text-anchor="middle">upgrade /ws?matchId&amp;since=N</text><polyline points="340,116 598,116" class="ln" marker-end="url(#replay-ah)"/><text x="470.0" y="110" class="t-d" text-anchor="middle">matchExists(matchId)</text><polyline points="600,150 342,150" class="ln ln-d" marker-end="url(#replay-ahg)"/><text x="470.0" y="144" class="t-d" text-anchor="middle">true  (else 404)</text><polyline points="340,172 372,172 372,190 342,190" class="ln" marker-end="url(#replay-ah)"/><text x="380" y="181" class="t-d" text-anchor="start">join room, backlog = []</text><text x="380" y="197" class="t-d" text-anchor="start">client.lastSeq = N</text><polyline points="810,240 342,240" class="ln" marker-end="url(#replay-ah)"/><text x="575.0" y="234" class="t-d" text-anchor="middle">broadcast(ball N+5)</text><polyline points="340,254 372,254 372,272 342,272" class="ln" marker-end="url(#replay-ah)"/><text x="380" y="263" class="t-d" text-anchor="start">N+5 held in backlog</text><polyline points="340,322 598,322" class="ln" marker-end="url(#replay-ah)"/><text x="470.0" y="316" class="t-d" text-anchor="middle">ballsSince(matchId, N)</text><polyline points="600,356 342,356" class="ln ln-d" marker-end="url(#replay-ahg)"/><text x="470.0" y="350" class="t-d" text-anchor="middle">balls N+1 … N+4</text><polyline points="340,396 92,396" class="ln" marker-end="url(#replay-ah)"/><text x="215.0" y="390" class="t-d" text-anchor="middle">ball N+1 … N+4, in order</text><polyline points="340,418 372,418 372,436 342,436" class="ln" marker-end="url(#replay-ah)"/><text x="380" y="427" class="t-d" text-anchor="start">flush backlog:</text><text x="380" y="443" class="t-d" text-anchor="start">skips seq ≤ lastSeq</text><polyline points="340,478 92,478" class="ln" marker-end="url(#replay-ah)"/><text x="215.0" y="472" class="t-d" text-anchor="middle">ball N+5 (from backlog)</text><polyline points="340,496 372,496 372,514 342,514" class="ln" marker-end="url(#replay-ah)"/><text x="380" y="505" class="t-d" text-anchor="start">backlog = null  (live)</text><polyline points="810,570 342,570" class="ln" marker-end="url(#replay-ah)"/><text x="575.0" y="564" class="t-d" text-anchor="middle">broadcast(ball N+6)</text><polyline points="340,610 92,610" class="ln" marker-end="url(#replay-ah)"/><text x="215.0" y="604" class="t-d" text-anchor="middle">ball N+6, sent at once</text></svg></div><figcaption>Server side. The lime bar on the Hub lifeline is backlog mode. Joining the room <em>before</em> reading stored balls closes the gap. Every socket remembers the highest ball <code>seq</code> it was sent, and <code>send()</code> never sends a ball at or below it, so a ball that appears in both the stored read and the backlog, or arrives late from the bus, can never be delivered twice. Without <code>since</code> the socket skips the replay and is live at once.</figcaption></figure>
+<p>Joining <em>before</em> reading the database is what closes the gap: a ball committed during the replay is either in the stored read or in the backlog, and the <code>seq</code> filter removes the overlap. Without <code>since</code> the socket skips the replay and is live at once. Each socket tracks the highest ball <code>seq</code> it has been sent and <code>send()</code> never sends a ball at or below it, so the flush needs no skip logic of its own and a late copy from the bus cannot duplicate a ball. Non-ball messages in the backlog (chat, leaderboard, summaries, commentary) are always flushed. A client over 1 MB behind is dropped and replays on reconnect. The hub subscribes once to the bus and serialises each message once for all its clients.</p>
+<figure class="fig" id="fig-guards"><div class="fig-scroll"><svg class="sv" viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="guards-title" aria-label="Client guards: a ball whose seq is not newer than the last is dropped, or if it is the same seq with a different ball the page reloads; a gap triggers a backfill with GET balls since lastSeq, otherwise it is added. When the socket closes the client waits with exponential backoff and jitter, then reconnects with since equal to lastSeq. Backoff resets after the first message."><title id="guards-title">Client-side guards for the live feed</title><defs><marker id="guards-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="guards-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="guards-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><text x="20" y="22" class="t-h" text-anchor="start">A. Every incoming ball (handled one at a time)</text><rect x="300" y="34" width="280" height="46" rx="8" class="b-navy"/><text x="440.0" y="53.0" class="t-hl" text-anchor="middle">ball message arrives</text><text x="440.0" y="70.0" class="t-w" text-anchor="middle">seq = s, last stored seq = L</text><polyline points="440,82 140,120" class="ln" marker-end="url(#guards-ah)"/><rect x="20" y="122" width="240" height="60" rx="8" class="b-white"/><text x="140.0" y="139.5" class="t-h" text-anchor="middle">drop: duplicate</text><text x="140.0" y="156.5" class="t-m" text-anchor="middle">same seq, other ball:</text><text x="140.0" y="173.5" class="t-m" text-anchor="middle">DB was reset, reload</text><text x="140" y="112" class="t-m" text-anchor="middle">s ≤ L</text><polyline points="440,82 430,120" class="ln" marker-end="url(#guards-ah)"/><rect x="310" y="122" width="240" height="60" rx="8" class="b-white"/><text x="430.0" y="148.0" class="t-h" text-anchor="middle">gap: GET /api/matches/demo/</text><text x="430.0" y="165.0" class="t-m" text-anchor="middle">balls?since=L, merge by seq</text><text x="434" y="112" class="t-m" text-anchor="middle">s &gt; L + 1</text><polyline points="440,82 740,120" class="ln" marker-end="url(#guards-ah)"/><rect x="620" y="122" width="240" height="60" rx="8" class="b-lime"/><text x="740.0" y="148.0" class="t-h" text-anchor="middle">add to the list</text><text x="740.0" y="165.0" class="t-d" text-anchor="middle">in seq order</text><text x="740" y="112" class="t-m" text-anchor="middle">s = L + 1</text><text x="430" y="204" class="t-m" text-anchor="middle">after a backfill the ball that arrived is added too</text><text x="20" y="238" class="t-h" text-anchor="start">B. Socket closes (or goes silent for 10 s)</text><rect x="20" y="250" width="220" height="60" rx="8" class="b-navy"/><text x="130.0" y="276.0" class="t-hl" text-anchor="middle">socket closes</text><text x="130.0" y="293.0" class="t-w" text-anchor="middle">status = reconnecting</text><rect x="290" y="250" width="300" height="60" rx="8" class="b-white"/><text x="440.0" y="276.0" class="t-h" text-anchor="middle">wait min(10 s, 0.5 s × 2^failures)</text><text x="440.0" y="293.0" class="t-m" text-anchor="middle">× random 0.5 – 1.0 (jitter)</text><rect x="640" y="250" width="220" height="60" rx="8" class="b-white"/><text x="750.0" y="276.0" class="t-h" text-anchor="middle">reconnect</text><text x="750.0" y="293.0" class="t-m" text-anchor="middle">/ws?…&amp;since=lastSeq</text><polyline points="242,280 288,280" class="ln" marker-end="url(#guards-ah)"/><polyline points="592,280 638,280" class="ln" marker-end="url(#guards-ah)"/><text x="750" y="330" class="t-m" text-anchor="middle">first message: failures = 0</text></svg></div><figcaption>Client side (web hook <code>useMatchFeed</code>): duplicates are dropped by <code>seq</code>, a gap triggers a REST backfill, and reconnects back off exponentially with jitter. A tab becoming visible, or the browser coming back online, reconnects at once and replaces a socket that has been silent for more than 10 s.</figcaption></figure>
+<p>Load check: <code>node scripts/ws-fanout.mjs [wsUrl] [clients] [balls]</code> connects N sockets and measures, per ball, delivery latency against the server's timestamp on the ball and any missing deliveries.</p>
+
+<h3 id="chat-flow">Chat pipeline</h3>
+<figure class="fig" id="fig-chat"><div class="fig-scroll"><svg class="sv" viewBox="0 0 700 672" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chat-title" aria-label="Chat message pipeline: auth and validation, match lookup, rate limit with 429, word list, LLM moderation with Groq then Gemini inside a 1.5 second budget that fails open, store the row as allowed or blocked, then broadcast and return 201, or return 422 for blocked."><title id="chat-title">Chat pipeline</title><defs><marker id="chat-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="chat-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="chat-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><rect x="30" y="14" width="300" height="56" rx="8" class="b-navy"/><text x="180.0" y="38.0" class="t-hl" text-anchor="middle">POST /api/matches/:id/chat</text><text x="180.0" y="55.0" class="t-w" text-anchor="middle">Bearer token, zod: text 1–280</text><polyline points="332,42 410,42" class="ln ln-e" marker-end="url(#chat-ahe)"/><rect x="412" y="22" width="250" height="40" rx="8" class="b-err"/><text x="537.0" y="46.5" class="t-err" text-anchor="middle">401 · 400</text><rect x="30" y="98" width="300" height="56" rx="8" class="b-navy"/><text x="180.0" y="122.0" class="t-hl" text-anchor="middle">matches.get(id)</text><text x="180.0" y="139.0" class="t-w" text-anchor="middle">unknown match</text><polyline points="180.0,72 180.0,96" class="ln" marker-end="url(#chat-ah)"/><polyline points="332,126 410,126" class="ln ln-e" marker-end="url(#chat-ahe)"/><rect x="412" y="106" width="250" height="40" rx="8" class="b-err"/><text x="537.0" y="130.5" class="t-err" text-anchor="middle">404</text><rect x="30" y="182" width="300" height="56" rx="8" class="b-navy"/><text x="180.0" y="206.0" class="t-hl" text-anchor="middle">rate limit: hit(chat:userId)</text><text x="180.0" y="223.0" class="t-w" text-anchor="middle">5 per 10 s, every attempt counts</text><polyline points="180.0,156 180.0,180" class="ln" marker-end="url(#chat-ah)"/><polyline points="332,210 410,210" class="ln ln-e" marker-end="url(#chat-ahe)"/><rect x="412" y="190" width="250" height="40" rx="8" class="b-err"/><text x="537.0" y="214.5" class="t-err" text-anchor="middle">429 + Retry-After</text><rect x="30" y="266" width="300" height="56" rx="8" class="b-navy"/><text x="180.0" y="290.0" class="t-hl" text-anchor="middle">word list: checkWordList()</text><text x="180.0" y="307.0" class="t-w" text-anchor="middle">normalise, prefix match, no network</text><polyline points="180.0,240 180.0,264" class="ln" marker-end="url(#chat-ah)"/><rect x="30" y="350" width="300" height="56" rx="8" class="b-navy"/><text x="180.0" y="374.0" class="t-hl" text-anchor="middle">LLM: complete(fast, 1.5 s)</text><text x="180.0" y="391.0" class="t-w" text-anchor="middle">Groq, then Gemini, shared deadline</text><polyline points="180.0,324 180.0,348" class="ln" marker-end="url(#chat-ah)"/><polyline points="332,294 410,294" class="ln ln-e" marker-end="url(#chat-ahe)"/><rect x="412" y="270" width="250" height="48" rx="8" class="b-err"/><text x="537.0" y="290.0" class="t-err" text-anchor="middle">hit: verdict blocked</text><text x="537.0" y="307.0" class="t-errs" text-anchor="middle">reason 'abusive language'</text><text x="420" y="338" class="t-m" text-anchor="start">skips the LLM</text><polyline points="332,378 410,378" class="ln ln-g" marker-end="url(#chat-ahg)"/><rect x="412" y="347" width="250" height="62" rx="8" class="b-dash"/><text x="537.0" y="365.5" class="t-h" text-anchor="middle">no key, timeout, error or</text><text x="537.0" y="382.5" class="t-m" text-anchor="middle">bad reply → allowed</text><text x="537.0" y="399.5" class="t-m" text-anchor="middle">(fail-open)</text><polyline points="180.0,406 180.0,432" class="ln" marker-end="url(#chat-ah)"/><rect x="30" y="434" width="300" height="56" rx="8" class="b-navy"/><text x="180.0" y="458.0" class="t-hl" text-anchor="middle">INSERT chat_messages</text><text x="180.0" y="475.0" class="t-w" text-anchor="middle">status 'allowed' or 'blocked'</text><polyline points="662,294 680,294 680,462 332,462" class="ln ln-e" marker-end="url(#chat-ahe)"/><text x="420" y="454" class="t-err" text-anchor="start">blocked verdict from the word list</text><polyline points="180.0,492 180.0,516" class="ln" marker-end="url(#chat-ah)"/><rect x="30" y="518" width="300" height="52" rx="8" class="b-white"/><text x="180.0" y="540.0" class="t-h" text-anchor="middle">verdict allowed?</text><text x="180.0" y="557.0" class="t-m" text-anchor="middle">blocked rows are kept for audit</text><polyline points="332,544 410,544" class="ln ln-e" marker-end="url(#chat-ahe)"/><text x="340" y="538" class="t-err" text-anchor="start">no</text><rect x="412" y="518" width="250" height="52" rx="8" class="b-err"/><text x="537.0" y="540.0" class="t-err" text-anchor="middle">422 message_blocked</text><text x="537.0" y="557.0" class="t-errs" text-anchor="middle">not broadcast</text><polyline points="180.0,572 180.0,600" class="ln" marker-end="url(#chat-ah)"/><text x="188.0" y="590" class="t-m" text-anchor="start">yes</text><rect x="30" y="602" width="300" height="56" rx="8" class="b-lime"/><text x="180.0" y="626.0" class="t-h" text-anchor="middle">hub.broadcast { type: chat }</text><text x="180.0" y="643.0" class="t-d" text-anchor="middle">then 201 { message }</text></svg></div><figcaption>Checks run top to bottom; dashed red arrows leave the happy path. The word list and the LLM both produce a verdict that is stored; only an allowed message is broadcast and returned as 201.</figcaption></figure>
+
+<h3 id="ask-flow">Ask the match</h3>
+<p><code>modules/ai/</code> turns stored balls into a <b>facts sheet</b> (<code>facts.ts</code>, <code>buildFacts</code>, fed by <code>matches.ballsOfEdition</code>): per innings the score, run rate, extras, batting and bowling lines, fall of wickets, runs per over, the biggest over (with its last ball's <code>seq</code>), the current partnership, top scorer, best bowler and the result, all computed with the shared scoreboard fold. The LLM only ever sees this JSON.</p>
+<p><code>grounding.ts</code> is the guardrail. <code>isGrounded(output, ...sources)</code> is true only when the output is non-empty and every number in it is backed by the sources:</p>
+<ul>
+<li>digits count (<code>142/4</code> gives 142 and 4; <code>8.60</code> equals <code>8.6</code>), after Unicode NFKC folding, so full-width digits are read as ASCII; digits from other scripts cannot be checked and are always rejected;</li>
+<li>number words count as their value: zero…twenty, thirty…hundred, <code>dozen</code>, <code>century</code> / <code>ton</code> (100), <code>half-century</code> (50), <code>hat-trick</code> (3) and first…tenth. “Four” and “six” are ignored in the <em>output</em> because they are cricket nouns, but still count as values in the sources;</li>
+<li>the user's question is <b>not</b> a source, so a question cannot smuggle a number into an answer.</li>
+</ul>
+<p>Untrusted text (the question, a chat message) goes into prompts through <code>fence()</code>: JSON-quoted with <code>&lt;</code> and <code>&gt;</code> escaped, so it cannot close its tag.</p>
+<figure class="fig" id="fig-ask"><div class="fig-scroll"><svg class="sv" viewBox="0 0 760 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ask-title" aria-label="Ask the match: question, rate limit, facts sheet built from stored balls, LLM JSON answer, grounding check that every number in the answer is backed by the facts, refusal when ungrounded, and a rule-based answer only when there is no LLM or no reply."><title id="ask-title">Ask the match</title><defs><marker id="ask-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="ask-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="ask-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><rect x="100" y="14" width="310" height="56" rx="8" class="b-navy"/><text x="255.0" y="38.0" class="t-hl" text-anchor="middle">POST /api/matches/:id/ask</text><text x="255.0" y="55.0" class="t-w" text-anchor="middle">question 1–300 chars, no sign-in</text><polyline points="255.0,72 255.0,96" class="ln" marker-end="url(#ask-ah)"/><rect x="100" y="98" width="310" height="56" rx="8" class="b-navy"/><text x="255.0" y="122.0" class="t-hl" text-anchor="middle">buildFacts(match, players, balls)</text><text x="255.0" y="139.0" class="t-w" text-anchor="middle">current edition, computed in code</text><polyline points="255.0,156 255.0,180" class="ln" marker-end="url(#ask-ah)"/><rect x="100" y="182" width="310" height="56" rx="8" class="b-dash"/><text x="255.0" y="206.0" class="t-h" text-anchor="middle">LLM, smart tier (8 s)</text><text x="255.0" y="223.0" class="t-m" text-anchor="middle">facts + question as a JSON string</text><polyline points="255.0,240 255.0,264" class="ln" marker-end="url(#ask-ah)"/><rect x="100" y="266" width="310" height="64" rx="8" class="b-navy"/><text x="255.0" y="285.5" class="t-hl" text-anchor="middle">answerable and isGrounded(answer, facts)</text><text x="255.0" y="302.5" class="t-w" text-anchor="middle">numbers, number words, digits in</text><text x="255.0" y="319.5" class="t-w" text-anchor="middle">any script; the question is no source</text><polyline points="412,36 478,36" class="ln ln-e" marker-end="url(#ask-ahe)"/><rect x="480" y="14" width="260" height="44" rx="8" class="b-err"/><text x="610.0" y="32.0" class="t-err" text-anchor="middle">429 + Retry-After</text><text x="610.0" y="49.0" class="t-errs" text-anchor="middle">20 per minute per IP</text><polyline points="412,126 478,126" class="ln ln-g" marker-end="url(#ask-ahg)"/><rect x="480" y="100" width="260" height="52" rx="8" class="b-dash"/><text x="610.0" y="122.0" class="t-h" text-anchor="middle">no balls yet: fixed reply</text><text x="610.0" y="139.0" class="t-m" text-anchor="middle">source rules, answerable false</text><polyline points="412,282 478,282" class="ln" marker-end="url(#ask-ah)"/><rect x="480" y="258" width="260" height="48" rx="8" class="b-lime"/><text x="610.0" y="278.0" class="t-h" text-anchor="middle">answer, source llm</text><text x="610.0" y="295.0" class="t-d" text-anchor="middle">grounded: shown</text><polyline points="412,318 478,330" class="ln ln-e" marker-end="url(#ask-ahe)"/><rect x="480" y="316" width="260" height="56" rx="8" class="b-err"/><text x="610.0" y="331.5" class="t-err" text-anchor="middle">REFUSAL, source llm</text><text x="610.0" y="348.5" class="t-errs" text-anchor="middle">ungrounded, or the model says</text><text x="610.0" y="365.5" class="t-errs" text-anchor="middle">it cannot answer</text><text x="418" y="276" class="t-m" text-anchor="start">yes</text><text x="418" y="312" class="t-err" text-anchor="start">no</text><rect x="100" y="410" width="310" height="56" rx="8" class="b-navy"/><text x="255.0" y="434.0" class="t-hl" text-anchor="middle">answerByRules(question, facts)</text><text x="255.0" y="451.0" class="t-w" text-anchor="middle">whole-word rules over the facts</text><polyline points="14,210 14,438 98,438" class="ln ln-g" marker-end="url(#ask-ahg)"/><polyline points="100,210 16,210" class="ln ln-g"/><text x="20" y="300" class="t-m" text-anchor="start">no key,</text><text x="20" y="316" class="t-m" text-anchor="start">or no reply</text><polyline points="412,438 478,438" class="ln" marker-end="url(#ask-ah)"/><rect x="480" y="412" width="260" height="52" rx="8" class="b-lime"/><text x="610.0" y="434.0" class="t-h" text-anchor="middle">answer, source rules</text><text x="610.0" y="451.0" class="t-d" text-anchor="middle">computed without a model</text><text x="418" y="432" class="t-m" text-anchor="start">hit</text><polyline points="255.0,468 255.0,500" class="ln ln-g" marker-end="url(#ask-ahg)"/><text x="263.0" y="490" class="t-m" text-anchor="start">no rule matches, or out of scope</text><rect x="100" y="504" width="310" height="66" rx="8" class="b-err"/><text x="255.0" y="524.5" class="t-err" text-anchor="middle">REFUSAL, answerable: false</text><text x="255.0" y="541.5" class="t-errs" text-anchor="middle">“I can only answer from this</text><text x="255.0" y="558.5" class="t-errs" text-anchor="middle">match's stored data…”</text></svg></div><figcaption>The model only ever sees the facts sheet, and its answer is shown only if every number in it is backed by the facts. A parseable reply that is ungrounded or unanswerable is refused, not rescued by the rules. The keyword rules run only when no LLM is configured or it returned nothing, and they refuse out-of-scope questions (will, next, career, season, IPL, win…), named players and specific overs.</figcaption></figure>
+<ul>
+<li>With an LLM configured and a parseable reply: <code>answerable: false</code>, or an answer that fails the grounding check, returns the fixed refusal (<code>source: llm</code>). A grounded answer is returned as <code>source: llm</code>. The rules never override the model's refusal.</li>
+<li>Only with no key, or no reply in time, <code>answerByRules</code> runs. It matches whole words (top scorer, best bowling figures, extras, runs required / target, run rate, partnership, sixes, fours / boundaries, score), and returns nothing (so the refusal) for out-of-scope words (will, next, career, history, season, IPL, win, weather…), when a player is named, or when a specific over is asked about.</li>
+<li>With no balls bowled yet in the edition the answer is “No balls have been bowled yet in this match.” without calling the model.</li>
+</ul>
+
+<h3 id="commentary-flow">AI commentary and summaries</h3>
+<p>Commentary never blocks the feed: every ball is stored and broadcast with a template line, then <code>commentator.ts</code> asks the fast model for a better one.</p>
+<figure class="fig" id="fig-comm"><div class="fig-scroll"><svg class="sv" viewBox="0 0 940 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="comm-title" aria-label="AI commentary: the ball is stored and broadcast with its template line first. A background commentator asks the fast LLM for a line. If the line passes the number check the database row is updated and, only if a row matched, a commentary message is broadcast; otherwise the template line stays."><title id="comm-title">AI commentary timeline</title><defs><marker id="comm-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="comm-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="comm-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><line x1="90" y1="46" x2="90" y2="552" class="life"/><line x1="280" y1="46" x2="280" y2="552" class="life"/><line x1="470" y1="46" x2="470" y2="552" class="life"/><line x1="660" y1="46" x2="660" y2="552" class="life"/><line x1="850" y1="46" x2="850" y2="552" class="life"/><rect x="20.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="90" y="32" class="t-hl" text-anchor="middle">Simulator</text><rect x="210.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="280" y="32" class="t-hl" text-anchor="middle">DB</text><rect x="400.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="470" y="32" class="t-hl" text-anchor="middle">Commentator</text><rect x="590.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="660" y="32" class="t-hl" text-anchor="middle">LLM</text><rect x="780.0" y="8" width="140" height="38" rx="8" class="b-navy"/><text x="850" y="32" class="t-hl" text-anchor="middle">Clients</text><polyline points="90,82 278,82" class="ln" marker-end="url(#comm-ah)"/><text x="185.0" y="76" class="t-d" text-anchor="middle">COMMIT ball + template</text><polyline points="90,122 848,122" class="ln" marker-end="url(#comm-ah)"/><text x="470.0" y="116" class="t-d" text-anchor="middle">broadcast ball (template line)</text><polyline points="90,162 468,162" class="ln" marker-end="url(#comm-ah)"/><text x="280.0" y="156" class="t-d" text-anchor="middle">onBall(ball), not awaited</text><polyline points="470,184 502,184 502,202 472,202" class="ln" marker-end="url(#comm-ah)"/><text x="510" y="193" class="t-d" text-anchor="start">skip if idle or busy</text><polyline points="470,246 658,246" class="ln" marker-end="url(#comm-ah)"/><text x="565.0" y="240" class="t-d" text-anchor="middle">fast model, 3 s</text><polyline points="660,284 472,284" class="ln ln-d" marker-end="url(#comm-ahg)"/><text x="565.0" y="278" class="t-d" text-anchor="middle">one short line | null</text><polyline points="470,306 502,306 502,324 472,324" class="ln" marker-end="url(#comm-ah)"/><text x="510" y="315" class="t-d" text-anchor="start">number check</text><rect x="20" y="346" width="900" height="188" rx="4" class="frame"/><rect x="20" y="346" width="107" height="20" class="frame-tag"/><text x="28" y="360" class="t-tag" text-anchor="start">alt  grounded</text><line x1="20" y1="444" x2="920" y2="444" class="ln-d2"/><text x="28" y="459" class="t-tag2" text-anchor="start">else  invented number, null or too long</text><polyline points="470,392 282,392" class="ln" marker-end="url(#comm-ah)"/><text x="375.0" y="386" class="t-d" text-anchor="middle">UPDATE … RETURNING</text><polyline points="470,430 848,430" class="ln" marker-end="url(#comm-ah)"/><text x="660.0" y="424" class="t-d" text-anchor="middle">{ type: commentary, ballSeq, text }</text><polyline points="470,484 502,484 502,502 472,502" class="ln" marker-end="url(#comm-ah)"/><text x="510" y="493" class="t-d" text-anchor="start">keep template line</text></svg></div><figcaption>The feed never waits for the AI. The ball goes out with its template line at once; the commentator runs in the background only when someone is watching (always, when Redis is on), at most 2 requests at a time, and only for lines whose numbers all come from the ball data. The <code>commentary</code> message is sent only if the <code>UPDATE</code> matched a row (the ball may have been pruned meanwhile).</figcaption></figure>
+<ul>
+<li><b>Gate.</b> Only when an LLM is configured, someone is watching (<code>hub.watchers(matchId) &gt; 0</code> on this instance, or always when Redis is on, since sockets may be elsewhere) and fewer than 2 requests are in flight. Otherwise the ball keeps its template line.</li>
+<li><b>Input.</b> Only ball data: label (<code>over−1.ball</code>), bowler, batter, outcome, who was out, the score after the ball and the target. Output must be one line (≤ 20 words asked, ≤ 200 characters kept) and pass the number check. The row is updated with <code>UPDATE … RETURNING</code> and the <code>commentary</code> message is broadcast only if a row matched.</li>
+<li><b>Innings summaries.</b> When an innings ends, <code>onInningsEnd</code> writes a template summary (always possible) and, if the LLM is on, asks the smart model for a summary with exactly 3 highlights. <code>toHighlights</code> validates the reply: exactly 3 highlights, non-empty text (trimmed to 200 characters), each citing <code>null</code> or the <code>seq</code> of a listed key moment (a wicket ball, or the last ball of the biggest over); the summary is trimmed to 600 characters and the whole text must be grounded. Anything malformed keeps the template summary instead. The row is upserted into <code>innings_summaries</code> and broadcast as <code>innings_summary</code>. <code>GET summaries</code> returns the latest edition that has summaries (the current one, or the previous one while the new edition has none yet).</li>
+</ul>
+
+<h3 id="scale-out">Two instances</h3>
+<figure class="fig" id="fig-scale"><div class="fig-scroll"><svg class="sv" viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="scale-title" aria-label="Two instances: fans reach a round-robin nginx load balancer, which forwards HTTP and WebSocket to app1, the simulator leader, and app2, a follower. Both use Redis for pub/sub, rate limits and the leader lock, and share Postgres. If the leader dies its lock expires and the follower takes over. If Redis is down, the bus logs and carries on, limiters fall back to memory, and the instance stands down as leader."><title id="scale-title">Two instances behind a load balancer</title><defs><marker id="scale-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="scale-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="scale-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><rect x="20" y="14" width="150" height="52" rx="8" class="b-white"/><text x="95.0" y="36.0" class="t-h" text-anchor="middle">Fans</text><text x="95.0" y="53.0" class="t-m" text-anchor="middle">browsers</text><rect x="330" y="14" width="240" height="52" rx="8" class="b-navy"/><text x="450.0" y="36.0" class="t-hl" text-anchor="middle">nginx :8080</text><text x="450.0" y="53.0" class="t-w" text-anchor="middle">round-robin HTTP + WebSocket</text><polyline points="172,40 328,40" class="ln" marker-end="url(#scale-ah)"/><rect x="40" y="130" width="280" height="150" rx="8" class="b-lime"/><text x="180.0" y="175.5" class="t-h" text-anchor="middle">app1: LEADER</text><text x="180.0" y="192.5" class="t-d" text-anchor="middle">Fastify + ws hub</text><text x="180.0" y="209.5" class="t-d" text-anchor="middle">Simulator timer runs here</text><text x="180.0" y="226.5" class="t-d" text-anchor="middle">publishes balls to Redis</text><text x="180.0" y="243.5" class="t-d" text-anchor="middle">delivers bus messages to its sockets</text><rect x="580" y="130" width="280" height="150" rx="8" class="b-white"/><text x="720.0" y="175.5" class="t-h" text-anchor="middle">app2: follower</text><text x="720.0" y="192.5" class="t-m" text-anchor="middle">Fastify + ws hub</text><text x="720.0" y="209.5" class="t-m" text-anchor="middle">Simulator timer stopped</text><text x="720.0" y="226.5" class="t-m" text-anchor="middle">serves fans, reads and writes Postgres</text><text x="720.0" y="243.5" class="t-m" text-anchor="middle">delivers bus messages to its sockets</text><polyline points="400,68 200,128" class="ln" marker-end="url(#scale-ah)"/><polyline points="500,68 720,128" class="ln" marker-end="url(#scale-ah)"/><rect x="350" y="150" width="200" height="110" rx="8" class="b-dash"/><text x="450.0" y="184.0" class="t-h" text-anchor="middle">Redis</text><text x="450.0" y="201.0" class="t-m" text-anchor="middle">pub/sub  kb:events</text><text x="450.0" y="218.0" class="t-m" text-anchor="middle">leader lock</text><text x="450.0" y="235.0" class="t-m" text-anchor="middle">rate-limit windows</text><polyline points="322,190 348,190" class="ln" marker-end="url(#scale-ah)"/><polyline points="348,218 322,218" class="ln" marker-end="url(#scale-ah)"/><polyline points="578,190 552,190" class="ln" marker-end="url(#scale-ah)"/><polyline points="552,218 578,218" class="ln" marker-end="url(#scale-ah)"/><rect x="350" y="340" width="200" height="60" rx="8" class="b-lime"/><text x="450.0" y="366.0" class="t-h" text-anchor="middle">Postgres</text><text x="450.0" y="383.0" class="t-d" text-anchor="middle">shared by both instances</text><polyline points="180,282 180,370 348,370" class="ln" marker-end="url(#scale-ah)"/><polyline points="720,282 720,370 552,370" class="ln" marker-end="url(#scale-ah)"/><rect x="40" y="424" width="820" height="116" rx="8" class="b-note"/><text x="450.0" y="452.5" class="t-h" text-anchor="middle">Failover and outages</text><text x="450.0" y="469.5" class="t-m" text-anchor="middle">The leader renews kb:simulator-leader (TTL 10 s, every 3 s, chained timeouts) with a Lua check-and-extend.</text><text x="450.0" y="486.5" class="t-m" text-anchor="middle">If it dies the key expires, the follower wins SET NX PX and starts the simulator, and reloads its state from the</text><text x="450.0" y="503.5" class="t-m" text-anchor="middle">stored balls because matches.last_seq moved. If Redis is unreachable: publish / subscribe errors are logged and</text><text x="450.0" y="520.5" class="t-m" text-anchor="middle">clients repair gaps by backfilling; rate limiters fall back to memory; an instance that cannot renew stands down.</text></svg></div><figcaption><code>docker compose --profile scale up --build</code> starts this setup at <code>http://localhost:8080</code>. A ball bowled on app1 is published once to Redis and every instance delivers it to its own sockets. Two writers can never corrupt the sequence: the seq update is compare-and-set (§4 Recording a ball).</figcaption></figure>
+<ul>
+<li><b>Bus.</b> With Redis a broadcast is published once on <code>kb:events</code>; every instance (the publisher included) delivers it to its own sockets. Redis keeps per-publisher order and only the leader publishes balls, so balls stay in seq order. Without Redis the bus calls the local handlers directly.</li>
+<li><b>Leader.</b> <code>electLeader</code> tries <code>SET kb:simulator-leader &lt;id&gt; NX PX 10000</code> every 3 s; the holder extends it with a Lua check-and-extend, and releases it with a Lua check-and-delete on shutdown. If Redis errors, an instance stands down. <code>server.ts</code> starts the simulator timer on becoming leader and stops it on losing leadership. Without Redis the instance is the leader.</li>
+<li><b>Redis outages.</b> Connection errors are logged, not thrown. Bus publish and subscribe failures are logged and clients repair any missed ball by backfilling the gap; the Redis rate limiters fall back to this instance's memory instead of failing requests; an instance that cannot renew the leader lock stands down.</li>
+<li><b>Shared state.</b> Everything else (balls, predictions, pause flag, edition) lives in Postgres, and rate-limit windows live in Redis, so any instance can serve any request.</li>
+</ul>
+</section>
+
+<!-- 5 -->
+<section id="shared">
+<h2>5. Shared logic</h2>
+<p><code>packages/shared</code> is pure TypeScript with no I/O. The server, the simulator and the browser run the same code, so every screen shows the same score for the same balls.</p>
+<p>It also holds the shared types (<code>types.ts</code>), including <code>DEMO_MATCH_ID = 'demo'</code> and the <code>ServerMessage</code> union.</p>
+
+<h3>Scoreboard fold</h3>
+<p><code>foldInnings(deliveries)</code> reduces a list of <code>Delivery</code> into <code>InningsState</code> using <code>applyDelivery(prev, d)</code>, which validates, then returns a new state (the input is never mutated).</p>
+<div class="tw"><table><thead><tr><th scope="col">Delivery</th><th scope="col">Legal ball?</th><th scope="col">Team runs</th><th scope="col">Batter</th><th scope="col">Bowler</th></tr></thead><tbody>
+<tr><th scope="row">Normal</th><td>yes</td><td><code>runsBat</code></td><td>runs + ball faced</td><td>charged; legal ball counted</td></tr>
+<tr><th scope="row">Wide</th><td>no</td><td><code>extra.runs</code> (≥ 1; a boundary wide is 5)</td><td>no ball faced, no bat runs</td><td>charged all extra runs; <code>wides</code>+1</td></tr>
+<tr><th scope="row">No-ball</th><td>no</td><td><code>runsBat</code> + <code>extra.runs</code> (≥ 1)</td><td>bat runs and ball faced</td><td>charged bat runs + extra; <code>noballs</code>+1</td></tr>
+<tr><th scope="row">Bye / leg-bye</th><td>yes</td><td><code>extra.runs</code> (≥ 1), no bat runs</td><td>ball faced</td><td>not charged; legal ball counted</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Legal balls</b> (<code>isLegalDelivery</code>) are everything except wides and no-balls. Overs, run rate and over boundaries count legal balls only.</li>
+<li><b>Overs notation:</b> <code>oversNotation(99)</code> → <code>"16.3"</code>. <b>Next ball:</b> <code>nextPosition(legalBalls)</code> gives the 1-based over and ball number.</li>
+<li><b>Run rate:</b> <code>runs × 6 / legalBalls</code>, rounded to 2 dp, 0 before the first legal ball. <b>Required rate:</b> <code>(target − runs) × 6 / ballsLeft</code>, hidden once the chase is won or no balls remain.</li>
+<li><b>Wickets:</b> add to <code>wickets</code> and fall of wickets. The bowler is credited unless it is a run out. A run out may dismiss the non-striker.</li>
+<li><b>Validation</b> (<code>validateDelivery</code>) throws on: <code>runsBat</code> outside 0–7; striker = non-striker; wide/no-ball extra &lt; 1; bat runs on wide/bye/leg-bye; bye/leg-bye &lt; 1; a no-ball with both bat runs and byes (bat runs with extra runs above the 1 penalty run); dismissed player not at the crease; non-run-out dismissal of the non-striker; anything but a run out off a no-ball; off a wide only run out, stumped or hit wicket.</li>
+<li><b>Strike rotation</b> (<code>rotateStrike(d, overComplete)</code>): runs actually run = bat runs + extra runs, minus the 1 penalty run on wide/no-ball. Odd swaps ends; completing the over swaps again. Wicket replacements are not handled here.</li>
+<li><b>Innings end</b> (<code>isInningsOver</code>): all out (<code>maxWickets</code>, default 10), overs used up, or target reached.</li>
+<li><b>Per-over runs</b> (<code>overRuns</code>, extras included) feed prediction scoring.</li>
+</ul>
+
+<h3>Prediction scoring</h3>
+<p>A fan predicts the runs (extras included) in the next over as a bucket.</p>
+<div class="tw"><table><thead><tr><th scope="col">Bucket</th><th scope="col">Runs</th></tr></thead><tbody>
+<tr><th scope="row"><code>0-5</code></th><td>0–5</td></tr><tr><th scope="row"><code>6-10</code></th><td>6–10</td></tr><tr><th scope="row"><code>11+</code></th><td>11 or more</td></tr></tbody></table></div>
+<p><code>scorePrediction(predicted, actualRuns)</code>: same bucket → <b>10</b> points (<code>POINTS_EXACT</code>); neighbouring bucket → <b>3</b> (<code>POINTS_ADJACENT</code>); otherwise 0. So <code>0-5</code> and <code>11+</code> are never adjacent. <code>bucketFor</code> throws on negative or non-integer runs.</p>
+
+<h3>Live state</h3>
+<p><code>live.ts</code> answers “what can a fan predict right now?” from the last stored ball. <code>inningsComplete(score, formatOvers)</code> is true on all out, overs used up or target reached. <code>liveStateAfter(match, lastBall)</code> returns a <code>LiveState</code> (<code>edition</code>, <code>innings</code>, <code>nextOver</code>, <code>battingTeam</code>, <code>score</code>): a fresh edition starts at innings 1, over 1; after a ball it is the last ball's <code>over + 1</code>; after innings 1 ends it is innings 2, over 1 (score null); after innings 2 ends <code>nextOver</code> is <code>formatOvers + 1</code>. A ball from an older edition counts as no ball.</p>
+<h3>Shared types</h3>
+<p><code>types.ts</code> also defines <code>DEMO_MATCH_ID</code>, <code>Player</code>, <code>LiveState</code>, <code>MatchDetail</code> (<code>{ match, players, live }</code>), <code>PredictionView</code>, <code>PredictionStatus</code>, <code>LeaderboardEntry</code> (<code>rank, userId, name, points, exact, predictions</code>), <code>ChatMessage</code>, <code>AskResponse</code> (<code>{ answer, answerable, source }</code>), <code>InningsSummary</code> and the <code>ServerMessage</code> union (<code>ball</code>, <code>commentary</code>, <code>chat</code>, <code>leaderboard</code>, <code>innings_summary</code>).</p>
+</section>
+
+<!-- 6 -->
+<section id="config">
+<h2>6. Configuration</h2>
+<p>Parsed and validated once at start-up by <code>loadConfig()</code> (<code>config.ts</code>); invalid values stop the process with a list of problems. When <code>NODE_ENV=production</code>, extra rules apply (marked “production only” below). Empty strings count as unset. <code>dotenv</code> loads <code>.env</code> in <code>index.ts</code> and <code>db/migrate.ts</code>.</p>
+<div class="tw"><table><thead><tr><th scope="col">Variable</th><th scope="col">Required</th><th scope="col">Default</th><th scope="col">Purpose</th></tr></thead><tbody>
+<tr><th scope="row">NODE_ENV</th><td>no</td><td><code>development</code></td><td><code>development | test | production</code>. Sets log level (debug / info; off in test)</td></tr>
+<tr><th scope="row">PORT</th><td>no</td><td><code>4000</code></td><td>HTTP + WebSocket port</td></tr>
+<tr><th scope="row">HOST</th><td>no</td><td><code>0.0.0.0</code></td><td>Bind address</td></tr>
+<tr><th scope="row">TRUST_PROXY_HOPS</th><td>no</td><td><code>1</code></td><td>Proxy hops in front of the app (1 on Render / DigitalOcean / Fly; the compose load balancer is also one hop). Only the first N hops are trusted for the client IP, so <code>X-Forwarded-For</code> cannot be spoofed. Integer ≥ 0</td></tr>
+<tr><th scope="row">DATABASE_URL</th><td>production only</td><td>none in production; <code>pglite://./data/pglite</code> otherwise</td><td><code>postgres://…</code> or <code>pglite://&lt;dir&gt;</code> (<code>pglite://memory</code> = in-memory). <code>.env.example</code> leaves it empty (PGlite) with the Postgres URL commented out. Several instances need real Postgres</td></tr>
+<tr><th scope="row">REDIS_URL</th><td>no</td><td>—</td><td><code>redis://…</code>. Enables the multi-instance mode: shared event bus, rate-limit windows and simulator leader lock. Unset = everything in memory</td></tr>
+<tr><th scope="row">JWT_SECRET</th><td><b>yes</b></td><td>—</td><td>HS256 signing key, ≥ 32 characters. In production a value containing “replace” (the <code>.env.example</code> placeholder) is rejected</td></tr>
+<tr><th scope="row">JWT_EXPIRES_IN</th><td>no</td><td><code>7d</code></td><td>Token lifetime (jose format)</td></tr>
+<tr><th scope="row">ADMIN_EMAIL</th><td>production only</td><td>—</td><td>Valid email. With <code>ADMIN_PASSWORD</code>, seeds the admin on boot. Both are required in production</td></tr>
+<tr><th scope="row">ADMIN_PASSWORD</th><td>production only</td><td>—</td><td>≥ 8 characters; “replace” placeholders rejected in production. If the admin email already exists, the account gets role <code>admin</code> <em>and</em> this password on every boot: env is the source of truth</td></tr>
+<tr><th scope="row">DEMO_AUTOPLAY</th><td>no</td><td><code>true</code></td><td>Take part in simulator leader election and run the demo match when elected (a boolean string such as <code>true</code> / <code>false</code>)</td></tr>
+<tr><th scope="row">DEMO_BALL_INTERVAL_MS</th><td>no</td><td><code>2500</code></td><td>Milliseconds between balls; integer 200–3000 (the brief wants a ball at least every 3 s)</td></tr>
+<tr><th scope="row">DEMO_OVERS</th><td>no</td><td><code>20</code></td><td>Overs per innings for the demo; integer 1–50. Applied to the seed and to every new edition</td></tr>
+<tr><th scope="row">DEMO_SEED</th><td>no</td><td>— (clock)</td><td>Integer that fixes the simulator's random outcomes. Not in <code>.env.example</code></td></tr>
+<tr><th scope="row">GROQ_API_KEY</th><td>no</td><td>—</td><td>Primary LLM provider</td></tr>
+<tr><th scope="row">GROQ_MODEL_FAST</th><td>no</td><td><code>llama-3.1-8b-instant</code></td><td>Small model: chat moderation and live commentary</td></tr>
+<tr><th scope="row">GROQ_MODEL_SMART</th><td>no</td><td><code>llama-3.3-70b-versatile</code></td><td>Larger model: Ask the match and innings summaries</td></tr>
+<tr><th scope="row">GEMINI_API_KEY</th><td>no</td><td>—</td><td>Fallback LLM provider, tried when Groq fails or times out</td></tr>
+<tr><th scope="row">GEMINI_MODEL</th><td>no</td><td><code>gemini-2.0-flash</code></td><td>Model used for both tiers on the fallback</td></tr>
+<tr><th scope="row">VAPID_PUBLIC_KEY</th><td>no</td><td>—</td><td>Web Push public key (<code>npx web-push generate-vapid-keys</code>). Push is on only when both VAPID keys are set</td></tr>
+<tr><th scope="row">VAPID_PRIVATE_KEY</th><td>no</td><td>—</td><td>Web Push private key</td></tr>
+<tr><th scope="row">VAPID_SUBJECT</th><td>no</td><td><code>mailto:alerts@example.com</code></td><td>Contact URL or <code>mailto:</code> the push services may use</td></tr>
+<tr><th scope="row">WEB_DIST</th><td>no</td><td><code>../web/dist</code> (from cwd)</td><td>Built web app to serve; skipped if it has no <code>index.html</code> (a warning is logged in production). Not listed in <code>.env.example</code></td></tr>
+</tbody></table></div>
+<p><b>LLM client</b> (<code>lib/llm.ts</code>): one <code>complete({ system, user, tier, timeoutMs, json?, maxTokens? })</code>. Providers are tried in order, Groq (<code>api.groq.com/openai/v1</code>) then Gemini (<code>generativelanguage.googleapis.com/v1beta/openai</code>), both with the OpenAI chat-completions request shape. All attempts share one deadline (<code>timeoutMs</code>); a non-OK response or an error moves to the next provider. It returns <code>null</code> if none answers, so every caller has a non-AI fallback. <code>parseJsonObject</code> parses model output into an object, tolerating code fences, else <code>null</code>.</p>
+<div class="tw"><table><thead><tr><th scope="col">Caller</th><th scope="col">Tier</th><th scope="col">Budget</th><th scope="col">Fallback when the LLM fails</th></tr></thead><tbody>
+<tr><th scope="row">Chat moderation</th><td>fast</td><td>1.5 s</td><td>allow (fail-open); word list already applied</td></tr>
+<tr><th scope="row">Live commentary</th><td>fast</td><td>3 s</td><td>keep the template line</td></tr>
+<tr><th scope="row">Ask the match</th><td>smart</td><td>8 s</td><td>rule answers, then refusal</td></tr>
+<tr><th scope="row">Innings summary</th><td>smart</td><td>10 s</td><td>template summary</td></tr>
+</tbody></table></div>
+<p><code>.env.example</code> lists <code>TRUST_PROXY_HOPS</code>, <code>DATABASE_URL</code> (empty, PGlite), <code>REDIS_URL</code>, <code>DEMO_AUTOPLAY</code>, <code>DEMO_BALL_INTERVAL_MS</code>, <code>DEMO_OVERS</code>, the three <code>VAPID_*</code> variables and the two LLM keys, and mentions the <code>GROQ_MODEL_*</code> / <code>GEMINI_MODEL</code> overrides in comments, but not <code>HOST</code>, <code>WEB_DIST</code> or <code>DEMO_SEED</code>.</p>
+<p><b>Compose.</b> <code>docker compose up -d</code> starts Postgres 16 and Redis 7. <code>docker compose --profile scale up --build</code> also builds the app image twice (<code>app1</code>, <code>app2</code>, with <code>NODE_ENV=production</code>, the Postgres and Redis URLs, and <code>JWT_SECRET</code>, <code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD</code> required from <code>.env</code>) and an nginx load balancer on port 8080 (<code>deploy/nginx.conf</code>: round-robin, WebSocket upgrade headers, 3600 s read timeout).</p>
+</section>
+
+<!-- 7 -->
+<section id="testing">
+<h2>7. Testing</h2>
+<p>Vitest, 102 tests (shared 23, server 79). Server tests boot a complete server (config → migrate → seed → Fastify → hub → simulator) on an in-memory <b>PGlite</b> database, so they need no Postgres or Docker. Each file gets its own database; timeouts are raised (20 s test, 30 s hook) for PGlite start-up. LLM calls and Redis are replaced by fakes.</p>
+<pre>npm test                          # all workspaces
+npm test -w @krikbuzz/server      # server only
+npm test -w @krikbuzz/shared      # shared only</pre>
+<div class="tw"><table><thead><tr><th scope="col">File</th><th scope="col">Tests</th><th scope="col">Covers</th></tr></thead><tbody>
+<tr><th scope="row"><code>apps/server/test/contract.test.ts</code></th><td>17</td><td>Health; signup (fan only, role ignored, duplicate 409, racing signups 201 + 409, 72-byte password limit, validation 400); login (success, identical 401, successful logins never limited while 10 failures lead to 429); <code>/me</code>; admin seed; matches list; balls (empty, bad <code>since</code>, unknown match); simulate roles (401 / 403 / admin allowed); JSON 404</td></tr>
+<tr><th scope="row"><code>apps/server/test/live.test.ts</code></th><td>8</td><td>Sequenced balls (increasing <code>seq</code>, correct score); <code>since</code> filter; match detail with players and next predictable over; simulator carries on after a restart from stored balls; WebSocket replay (in order, no gaps or duplicates while balls arrive, live-only without <code>since</code>); simulate bowl / pause / resume</td></tr>
+<tr><th scope="row"><code>apps/server/test/predictions.test.ts</code></th><td>6</td><td>Over 1 open before the first ball; one prediction per fan per over; validation and auth; lock on the first ball; scoring 10 / 3 / 0 at over end; leaderboard ranking</td></tr>
+<tr><th scope="row"><code>apps/server/test/chat.test.ts</code></th><td>7</td><td>Store and push to all fans; 5 per 10 s then 429 + <code>Retry-After</code>; abuse blocked with 422 and kept out of history; empty / overlong / anonymous rejected; word list (disguises, no false positives); LLM verdict with Groq → Gemini fallback; fail-open when every LLM is down</td></tr>
+<tr><th scope="row"><code>apps/server/test/ai.test.ts</code></th><td>11</td><td>Number grounding; facts sheet equals the live score; Ask: rule answers without an LLM, refusals, validation, grounded LLM answer vs invented number vs refusal, common rule questions; AI commentary replaces the template line and is pushed, and is dropped when it invents a number; innings summary has exactly 3 highlights, LLM version used only when grounded and citing real balls</td></tr>
+<tr><th scope="row"><code>apps/server/test/review-fixes.test.ts</code></th><td>7</td><td>A socket never receives a seq twice (a live copy of a replayed ball is dropped); two writers keep <code>seq</code> contiguous and every stored score consistent; AI guardrails catch number words, non-ASCII digits and empty answers, and the question is no source; rules refuse questions they would otherwise answer wrongly; a malformed LLM summary falls back to the template; the push endpoint allowlist (no SSRF); publishing and rate limiting keep working when Redis calls fail</td></tr>
+<tr><th scope="row"><code>apps/server/test/scale.test.ts</code></th><td>3</td><td>With a <b>fake Redis</b>: a message published on one instance reaches sockets on both; exactly one instance leads the simulator and another takes over when it stops; without Redis the single instance is the leader and the bus is local</td></tr>
+<tr><th scope="row"><code>apps/server/test/push.test.ts</code></th><td>2</td><td>Push is off without VAPID keys; subscriptions are stored and removed when enabled</td></tr>
+<tr><th scope="row"><code>apps/server/test/engine.test.ts</code></th><td>5</td><td>Complete valid matches over many seeds; chase target; five-bowler rotation; scorecard numbering and seed reproducibility; engine score equals the shared scoreboard</td></tr>
+<tr><th scope="row"><code>apps/server/test/ws.test.ts</code></th><td>3</td><td>Accepts a known match; 404 and 400 on upgrade; broadcast reaches all sockets in the match</td></tr>
+<tr><th scope="row"><code>apps/server/test/config.test.ts</code></th><td>5</td><td>Production config accepted; PGlite default outside production; production requires database and admin; <code>.env.example</code> placeholders rejected; short JWT secret rejected</td></tr>
+<tr><th scope="row"><code>apps/server/test/tokens.test.ts</code></th><td>3</td><td>JWT round-trip; wrong secret rejected; expired token rejected</td></tr>
+<tr><th scope="row"><code>apps/server/test/rateLimit.test.ts</code></th><td>2</td><td>Sliding window: 5 per 10 s, then wait time; <code>check()</code> reports the wait without recording a hit</td></tr>
+<tr><th scope="row"><code>packages/shared/test/scoreboard.test.ts</code></th><td>19</td><td>Legal balls, overs notation, run rate / required rate, extras, wickets and validation, per-over runs, next position, innings end, immutability, strike rotation</td></tr>
+<tr><th scope="row"><code>packages/shared/test/predictions.test.ts</code></th><td>4</td><td>Bucket boundaries, invalid runs, distance, 10 / 3 / 0 scoring</td></tr>
+</tbody></table></div>
+<p>Helpers in <code>test/helpers.ts</code>: <code>startTestServer()</code> and <code>uniqueEmail()</code>. The web app has no automated tests.</p>
+<h3>Not covered by tests</h3>
+<ul>
+<li><b>Two instances on real Docker.</b> G1 is verified by unit tests against a fake Redis; <code>docker compose --profile scale up</code> has not been run yet.</li>
+<li><b>Service worker offline reload and push delivery</b> need checking by hand in real Chrome (notification permission, push service, installed PWA).</li>
+</ul>
+<h3>Realtime load check</h3>
+<p><code>scripts/ws-fanout.mjs</code> is run by hand against a live server (not part of <code>npm test</code>): <code>node scripts/ws-fanout.mjs "wss://host/ws?matchId=demo" 50 10</code>. Results reported by the team from local runs, not re-run for this page: 50 clients × 10 balls: 0 missing, p99 6 ms; 500 clients × 5 balls: 0 missing, p99 23 ms.</p>
+</section>
+
+<!-- 8 -->
+<section id="status">
+<h2>8. Feature status</h2>
+<div class="tw"><table><thead><tr><th scope="col">Item</th><th scope="col">Feature</th><th scope="col">Status</th><th scope="col">What exists, and how it was checked</th></tr></thead><tbody>
+<tr><th scope="row">M1</th><td>Health, auth (fan/admin), JWT guards, schema</td><td><span class="pill built">✓ Built</span></td><td>§2 and §3; role guard, admin seed, failed-login limit and a per-IP bcrypt cap, startup lock. Unit and contract tests</td></tr>
+<tr><th scope="row">M2</th><td>Match simulator</td><td><span class="pill built">✓ Built</span></td><td>Pure seedable engine, timer, admin controls (pause stored on the match and kept across restarts), compare-and-set seq allocation with reload-and-retry, editions. Engine, live and review-fix tests</td></tr>
+<tr><th scope="row">M3</th><td>Realtime replay (WebSocket)</td><td><span class="pill built">✓ Built</span></td><td>Replay handshake with a per-socket last-seq guard (no duplicates), heartbeat, back-pressure drop, load script (reported numbers above)</td></tr>
+<tr><th scope="row">M4</th><td>Over predictions + leaderboard</td><td><span class="pill built">✓ Built</span></td><td>Live state validated inside the transaction under a shared lock on the match row, scoring, void overs, cumulative leaderboard (2 s cache), live push. Prediction tests</td></tr>
+<tr><th scope="row">M5</th><td>Chat + moderation</td><td><span class="pill built">✓ Built</span></td><td>History, send, 5 per 10 s limit, word list + LLM (fail-open), realtime push. Chat tests</td></tr>
+<tr><th scope="row">M6</th><td>AI commentary and Ask the match</td><td><span class="pill built">✓ Built</span></td><td>Grounded AI: facts sheet, number guardrail (digits, number words, any-script digits), refusal instead of guessing, rule fallback only when the LLM is absent, background commentary with template fallback. Tested with a fake LLM; not run against live Groq / Gemini in tests</td></tr>
+<tr><th scope="row">M7</th><td>Web UI</td><td><span class="pill built">✓ Built</span></td><td>§9. No automated UI tests</td></tr>
+<tr><th scope="row">G1</th><td>Scale-out on two instances (Redis)</td><td><span class="pill built">✓ Built</span></td><td>Bus, leader lock with failover, shared rate limits with memory fallback, Redis-outage tolerance, compose <code>scale</code> profile with nginx. <b>Verified by unit tests with a fake Redis, not yet on real Docker</b></td></tr>
+<tr><th scope="row">G2</th><td>Innings summaries</td><td><span class="pill built">✓ Built</span></td><td>Template + grounded, validated LLM summary with seq-cited highlights, stored and pushed. Tested with a fake LLM</td></tr>
+<tr><th scope="row">Bonus</th><td>PWA, wicket push, voice</td><td><span class="pill built">✓ Built</span></td><td>Manifest, service worker with a precached shell, offline snapshot, Web Push with VAPID (endpoint allowlist, batched sends), speech input and spoken answers. <b>Service worker offline reload and push delivery still need checking in real Chrome</b>; voice depends on the browser's Web Speech support</td></tr>
+</tbody></table></div>
+<p>Item labels follow the project plan; the brief's feature list (realtime replay, simulator, predictions, chat + moderation, AI commentary, Ask the match, Redis scale-out, PWA, push, voice) is covered by the rows above.</p>
+</section>
+
+<!-- 9 -->
+<section id="web">
+<h2>9. Web app</h2>
+<p><code>apps/web</code> is a React 19 + Vite single-page app. It talks to the server only through the endpoints in §3 and one WebSocket, on the same origin (Vite proxies <code>/api</code> and <code>/ws</code> in development; Fastify serves <code>apps/web/dist</code> in production and looks files up per request, so a rebuild needs no server restart). It is installable as a PWA and follows the Floodlight look (navy header, lime accents).</p>
+
+<h3>Component map</h3>
+<div class="tw"><table><thead><tr><th scope="col">Area</th><th scope="col">Files (<code>src/</code>)</th><th scope="col">Role</th></tr></thead><tbody>
+<tr><th scope="row">Shell</th><td><code>main.tsx</code>, <code>App.tsx</code>, <code>components/AuthScreen.tsx</code>, <code>ErrorBoundary.tsx</code>, <code>MatchCentre.tsx</code></td><td><code>App</code> restores the session: with a stored token it calls <code>GET /me</code> and <b>signs the user out only on a 401</b>; offline or a 5xx keeps them in with the cached user (<code>session.user</code> in <code>localStorage</code>). It then shows <code>AuthScreen</code> (sign in / sign up / “just watch”) or <code>MatchCentre</code>, wrapped in an <code>ErrorBoundary</code> that shows a Reload button instead of a blank page. <code>MatchCentre</code> owns the feed and the connection announcement. The service worker is registered only in production builds</td></tr>
+<tr><th scope="row">Header</th><td><code>MatchHeader</code>, <code>Scoreboard</code>, <code>CreaseTable</code>, <code>ThisOver</code>, <code>ConnectionPill</code>, <code>PushBell</code></td><td>Brand row (connection pill, push bell, sign in / out), then score, overs, run rate and target; batters at the crease and the bowler; the current over as chips. Push errors show in an alert banner under the header</td></tr>
+<tr><th scope="row">Body</th><td><code>MatchBody</code>, <code>TabBar</code>, <code>PredictPromo</code></td><td>One tree at every width (see layout below); owns the active tab and the picks</td></tr>
+<tr><th scope="row">Feed</th><td><code>BallFeed</code>, <code>BallChip</code>, <code>SummaryCard</code>, <code>OfflineBanner</code></td><td>Latest 60 balls with over separators (filters All / Boundaries / Wickets on wide screens); innings summaries whose highlights cite balls by <code>seq</code>; offline / reconnecting banner</td></tr>
+<tr><th scope="row">Play</th><td><code>PredictCard</code>, <code>BucketPicker</code>, <code>MyPicks</code>, <code>Leaderboard</code></td><td>Predict the next over; my picks; ranking with my row highlighted</td></tr>
+<tr><th scope="row">Social / AI</th><td><code>ChatPanel</code>, <code>AskPanel</code></td><td>Fan chat; Ask the match with suggestion chips and voice</td></tr>
+<tr><th scope="row">Admin</th><td><code>SimulatorCard</code></td><td>Pause / resume / restart / bowl one ball; shown only to the admin role, in the wide layout</td></tr>
+<tr><th scope="row">Shared UI</th><td><code>StateViews</code> (<code>Skeleton</code>, <code>ErrorAlert</code> with Retry, <code>Empty</code>, <code>Loadable</code>, <code>Card</code>, <code>SignInPrompt</code>), <code>Badge</code></td><td>One loading / error / empty treatment everywhere</td></tr>
+<tr><th scope="row">Lib</th><td><code>api.ts</code>, <code>useMatchFeed.ts</code>, <code>snapshot.ts</code>, <code>scorecard.ts</code>, <code>usePicks.ts</code>, <code>push.ts</code>, <code>speech.ts</code>, <code>browser.ts</code>, <code>format.ts</code>, <code>useAsync.ts</code></td><td>Typed fetch client (<code>ApiError</code> carries <code>status</code>, <code>code</code>, <code>details.retryAfter</code>; token in <code>localStorage</code>); the realtime hook; the offline snapshot; scorecard fold; hooks for picks, push, speech, online / media-query / countdown. <code>useAsync</code> applies only the latest request's result, and broadcast-triggered reloads are spread over 2 s (<code>reloadSoon</code>) so clients do not hit the API together</td></tr>
+</tbody></table></div>
+
+<h3>Realtime feed: <code>useMatchFeed</code></h3>
+<figure class="fig" id="fig-feed"><div class="fig-scroll"><svg class="sv" viewBox="0 0 880 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="feed-title" aria-label="Web feed: on mount load the match, balls and summaries in parallel, or fall back to the last saved snapshot, then merge by seq and open one WebSocket with since equal to the last seq. Messages go through one serial queue: balls are deduplicated, gaps are backfilled, commentary patches a ball. A silent socket is replaced after 10 seconds, backoff resets after the first message, and a higher edition resets the live state and prunes older balls."><title id="feed-title">useMatchFeed realtime flow</title><defs><marker id="feed-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0A0F1E"/></marker><marker id="feed-ahe" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D92D20"/></marker><marker id="feed-ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4A5468"/></marker></defs><rect x="20" y="20" width="220" height="56" rx="8" class="b-navy"/><text x="130.0" y="44.0" class="t-hl" text-anchor="middle">App mounts</text><text x="130.0" y="61.0" class="t-w" text-anchor="middle">useMatchFeed() runs once</text><rect x="280" y="20" width="310" height="56" rx="8" class="b-navy"/><text x="435.0" y="44.0" class="t-hl" text-anchor="middle">Promise.all  (initial load)</text><text x="435.0" y="61.0" class="t-w" text-anchor="middle">match · balls?since=0 · summaries</text><rect x="630" y="20" width="230" height="56" rx="8" class="b-navy"/><text x="745.0" y="44.0" class="t-hl" text-anchor="middle">merge by seq</text><text x="745.0" y="61.0" class="t-w" text-anchor="middle">status: ready</text><polyline points="242,48 278,48" class="ln" marker-end="url(#feed-ah)"/><polyline points="592,48 628,48" class="ln" marker-end="url(#feed-ah)"/><rect x="280" y="110" width="310" height="50" rx="8" class="b-dash"/><text x="435.0" y="131.0" class="t-h" text-anchor="middle">server unreachable?</text><text x="435.0" y="148.0" class="t-m" text-anchor="middle">use the saved snapshot (localStorage)</text><polyline points="435,78 435,108" class="ln ln-e" marker-end="url(#feed-ahe)"/><polyline points="592,135 745,135 745,78" class="ln ln-g" marker-end="url(#feed-ahg)"/><rect x="280" y="200" width="310" height="56" rx="8" class="b-lime"/><text x="435.0" y="224.0" class="t-h" text-anchor="middle">open ONE WebSocket</text><text x="435.0" y="241.0" class="t-d" text-anchor="middle">/ws?matchId=demo&amp;since=lastSeq</text><polyline points="435,162 435,198" class="ln" marker-end="url(#feed-ah)"/><rect x="280" y="296" width="310" height="50" rx="8" class="b-navy"/><text x="435.0" y="325.5" class="t-hl" text-anchor="middle">onMessage(type)</text><polyline points="435,258 435,294" class="ln" marker-end="url(#feed-ah)"/><polyline points="435,348 435,362 120,362 120,376" class="ln" marker-end="url(#feed-ah)"/><rect x="20" y="378" width="200" height="100" rx="8" class="b-white"/><text x="120.0" y="398.5" class="t-h" text-anchor="middle">ball · commentary</text><text x="120.0" y="415.5" class="t-m" text-anchor="middle">one serial queue</text><text x="120.0" y="432.5" class="t-m" text-anchor="middle">s ≤ last: drop; same seq,</text><text x="120.0" y="449.5" class="t-m" text-anchor="middle">other ball: reload</text><text x="120.0" y="466.5" class="t-m" text-anchor="middle">gap: GET balls?since</text><polyline points="435,348 435,362 330,362 330,376" class="ln" marker-end="url(#feed-ah)"/><rect x="230" y="378" width="200" height="100" rx="8" class="b-white"/><text x="330.0" y="407.0" class="t-h" text-anchor="middle">innings_summary</text><text x="330.0" y="424.0" class="t-m" text-anchor="middle">merge by edition +</text><text x="330.0" y="441.0" class="t-m" text-anchor="middle">innings (a re-sent one</text><text x="330.0" y="458.0" class="t-m" text-anchor="middle">replaces the old)</text><polyline points="435,348 435,362 540,362 540,376" class="ln" marker-end="url(#feed-ah)"/><rect x="440" y="378" width="200" height="100" rx="8" class="b-white"/><text x="540.0" y="407.0" class="t-h" text-anchor="middle">chat · leaderboard</text><text x="540.0" y="424.0" class="t-m" text-anchor="middle">fan out to subscribers</text><text x="540.0" y="441.0" class="t-m" text-anchor="middle">(Chat, Leaderboard,</text><text x="540.0" y="458.0" class="t-m" text-anchor="middle">My picks)</text><polyline points="435,348 435,362 750,362 750,376" class="ln" marker-end="url(#feed-ah)"/><rect x="650" y="378" width="200" height="100" rx="8" class="b-white"/><text x="750.0" y="407.0" class="t-h" text-anchor="middle">reconnected</text><text x="750.0" y="424.0" class="t-m" text-anchor="middle">sent to subscribers after</text><text x="750.0" y="441.0" class="t-m" text-anchor="middle">a dropped socket returns:</text><text x="750.0" y="458.0" class="t-m" text-anchor="middle">chat, board, picks reload</text><rect x="20" y="506" width="250" height="70" rx="8" class="b-navy"/><text x="145.0" y="528.5" class="t-hl" text-anchor="middle">socket closes / silent 10 s</text><text x="145.0" y="545.5" class="t-w" text-anchor="middle">status: reconnecting</text><text x="145.0" y="562.5" class="t-w" text-anchor="middle">wait 0.5 s × 2^n × jitter</text><rect x="300" y="506" width="270" height="70" rx="8" class="b-white"/><text x="435.0" y="528.5" class="t-h" text-anchor="middle">backoff resets</text><text x="435.0" y="545.5" class="t-m" text-anchor="middle">on the first message,</text><text x="435.0" y="562.5" class="t-m" text-anchor="middle">not merely on open</text><rect x="600" y="500" width="260" height="82" rx="8" class="b-lime"/><text x="730.0" y="520.0" class="t-h" text-anchor="middle">higher edition arrives</text><text x="730.0" y="537.0" class="t-d" text-anchor="middle">live state resets; balls older</text><text x="730.0" y="554.0" class="t-d" text-anchor="middle">than the previous edition</text><text x="730.0" y="571.0" class="t-d" text-anchor="middle">are dropped</text><polyline points="272,541 298,541" class="ln" marker-end="url(#feed-ah)"/></svg></div><figcaption><code>useMatchFeed</code> is the page's only realtime connection. Chat, leaderboard and picks listen through <code>subscribe()</code>; after a reconnect they refetch what the socket cannot replay. Every few seconds, and on page hide, the current edition's balls are saved so the scorecard can open with the server unreachable. “Caught up on N balls” is <code>lastSeq − before</code> one second after the socket reopens.</figcaption></figure>
+<ul>
+<li>One hook, one socket. It exposes the merged ball list, the match detail, <code>live</code> (<code>liveStateAfter</code> over the last ball), the summaries of the current edition, the connection status, when the data on screen was current (<code>dataAt</code>), <code>subscribe()</code> for other panels, and <code>sync()</code> (backfill on demand).</li>
+<li><b>Initial load</b> fetches match, balls and summaries in parallel. If the server cannot be reached it falls back to the last saved snapshot (<code>lib/snapshot.ts</code>: match, players and the current edition's balls in <code>localStorage</code>, written every 5 s when data changed and on page hide), so the scorecard opens offline.</li>
+<li><b>Reconnecting</b> is nudged only after the first connect has happened, on tab-visible and on coming back online; a nudge also replaces a socket that has been silent for 10 s and re-syncs balls. If the first load failed, those events retry the load instead.</li>
+<li><b>Self-healing.</b> A ball with the same <code>seq</code> as one held but different content means the server's data was reset, so the hook reloads from scratch. When a ball with a higher <code>edition</code> arrives, <code>match.edition</code> is bumped, <code>live</code>, the scorecard and the summaries switch to it, and balls older than the previous edition are dropped.</li>
+<li><b><code>reconnected</code> event.</b> After a dropped socket returns, subscribers get <code>{ type: 'reconnected' }</code>; chat, leaderboard and picks use <code>useOnReconnect</code> to refetch what a socket cannot replay. Balls replayed in the first second are counted as “Caught up on N balls” (<code>lastSeq − before</code>).</li>
+</ul>
+
+<h3>Scorecard derivation</h3>
+<p><code>deriveScorecard(match, live, balls, nameOf)</code> in <code>lib/scorecard.ts</code> computes everything on the Live tab from the stored balls, with the same shared code as the server:</p>
+<ul>
+<li>Current innings balls (<code>live.innings</code>) go through <code>foldInnings</code> for runs, wickets, overs, run rate, batters and bowlers. The target is the first innings' final runs + 1; the required rate uses <code>requiredRate</code>.</li>
+<li><b>Who is on strike:</b> <code>rotateStrike(lastBall, lastBall.isLegal &amp;&amp; lastBall.ballInOver === 6).striker</code>. After a wicket the incoming batter is not known from the ball, so a star is shown only when the surviving batter is on strike.</li>
+<li>Batters shown are the not-out ones in batting order; the bowler is the last ball's bowler; “this over” is the last ball's over, with empty slots for the legal balls still to come.</li>
+</ul>
+
+<h3>Features</h3>
+<ul>
+<li><b>Predictions.</b> <code>PredictCard</code> is keyed by edition, innings and next over, so it resets for each new over. It predicts <code>live.nextOver</code> with a <code>BucketPicker</code> (radio group 0-5 / 6-10 / 11+); once <code>nextOver</code> passes the last over it shows a closed state. Signed-out users get a sign-in prompt. On <code>409 prediction_locked</code> it calls <code>feed.sync()</code> so its view catches up. <code>usePicks</code> reloads on each <code>leaderboard</code> message (jittered) and after a reconnect.</li>
+<li><b>Leaderboard.</b> The full board refetches (jittered) on each <code>leaderboard</code> message; the desktop Top 5 uses the <code>entries</code> carried by the message directly, with no request.</li>
+<li><b>Chat.</b> History from <code>GET chat</code>, new messages from <code>chat</code> socket messages, refetched after a reconnect. On 429 the send button shows a countdown from <code>Retry-After</code> (“Send (wait 7s)”); a 422 shows the moderation reason.</li>
+<li><b>Ask.</b> Suggestion chips and a text box; each answer is tagged “From the match data” or “Not in the data, so no guess”. One question at a time.</li>
+<li><b>Summaries.</b> Loaded with the page and updated by <code>innings_summary</code> messages; one <code>SummaryCard</code> per innings above the feed.</li>
+<li><b>Push bell.</b> <code>usePush</code> offers the bell only if the browser supports service workers, push and notifications, permission is not blocked, <em>and</em> <code>GET /api/push/key</code> returns a key. Toggling registers the worker, asks for permission, subscribes with the VAPID key and posts the subscription. If the server rejects the subscription the browser-side subscription is undone and the error is shown in the banner; a browser subscription the server lost is simply re-sent. Blocked permission hides the bell and shows how to re-enable it.</li>
+<li><b>Voice (<code>lib/speech.ts</code>).</b> A push-to-talk mic button in the Ask box uses the browser's speech recognition (<code>en-IN</code>, interim results into the box); the final transcript is asked automatically and, for voice questions, the answer is read aloud with speech synthesis. The mic is hidden where recognition is not supported.</li>
+</ul>
+
+<h3>Offline PWA</h3>
+<p><code>public/manifest.webmanifest</code> makes the app installable (standalone, theme and background <code>#0A0F1E</code>, 192 and 512 px maskable icons). <code>public/sw.js</code> (cache <code>krikbuzz-shell</code>) caches the app shell only; the scorecard is persisted by the app itself (snapshot above), and <b>API responses are not cached</b> by the worker:</p>
+<div class="tw"><table><thead><tr><th scope="col">When</th><th scope="col">What</th></tr></thead><tbody>
+<tr><th scope="row">Install</th><td>Fetches <code>/</code> afresh and caches it with the favicon, manifest, both icons and every <code>/assets/…</code> file the page references, so the shell works offline straight away</td></tr>
+<tr><th scope="row">Activate</th><td>Deletes other caches and any hashed asset the current <code>/</code> no longer references, then claims open tabs</td></tr>
+<tr><th scope="row">Page navigations</th><td>Network first; on failure the cached <code>/</code></td></tr>
+<tr><th scope="row"><code>/assets/*</code>, icons, favicon, manifest</th><td>Cache first, filled on first use</td></tr>
+<tr><th scope="row">Everything else (APIs, POSTs, cross-origin, WebSocket)</th><td>Not intercepted</td></tr>
+</tbody></table></div>
+<ul>
+<li>While offline or reconnecting, <code>OfflineBanner</code> shows when the scorecard on screen was last current (“You're offline. Scorecard saved at HH:MM”), using the feed's <code>dataAt</code>: the time of the last server data, or of the snapshot when it was loaded from storage.</li>
+<li><b>Push:</b> the worker's <code>push</code> handler shows the notification (<code>WICKET · … out</code>, with the app icon, tagged <code>wicket</code> so a new alert replaces the previous one); <code>notificationclick</code> focuses an open window or opens <code>/</code>.</li>
+<li>Not yet verified in a real browser: offline reload with the worker active, and end-to-end push delivery.</li>
+</ul>
+
+<h3>Responsive layout and accessibility</h3>
+<ul>
+<li><b>One component tree at every width.</b> <code>MatchBody</code> renders every panel (feed, predict, board, chat, ask, my picks) once. Below 960 px a bottom <code>TabBar</code> (Live, Predict, Chat, Ask, Board) chooses which panel is visible; the others stay <em>mounted but <code>hidden</code></em>, so scroll position, typed text and open threads survive tab switches. From 960 px CSS lays the same panels out as feed | side column (admin simulator card, prediction card, top 5, chat, Ask, my picks) and there is no tab bar, so resizing never remounts anything. The Live tab shows a prediction promo above the feed on phones.</li>
+<li>Main buttons and inputs have a 44 px minimum height; focus is visible (<code>:focus-visible</code>); <code>prefers-reduced-motion</code> is respected.</li>
+<li><b>Live regions.</b> <code>MatchCentre</code> has one always-mounted <code>role="status"</code> that announces connection changes and “Caught up on N balls” exactly once. The ball feed announces new balls and the Ask thread announces the latest answer, both politely. Chat is a <code>role="log"</code> list.</li>
+<li><b>Semantics.</b> The tab bar is a labelled <code>nav</code> with <code>aria-current</code>; bucket choice is a <code>radiogroup</code>; toggles (feed filters, push bell, mic, sign in / sign up switch) use <code>aria-pressed</code>; ball chips are <code>role="img"</code> with the outcome as label and carry 4, 6, W, wd text, so colour is never the only cue; errors use <code>role="alert"</code>; icons are <code>aria-hidden</code>; loading skeletons are <code>role="status"</code> with hidden text; form fields have real labels.</li>
+</ul>
+</section>
+</main>
+</div>
+<script>
+// Hamburger: a drawer on phones, a collapsible sidebar on desktop.
+(() => {
+  const layout = document.querySelector('.layout');
+  const btn = document.getElementById('menu-btn');
+  const backdrop = document.getElementById('backdrop');
+  const phone = matchMedia('(max-width: 860px)');
+  const setOpen = (open) => {
+    layout.classList.toggle('nav-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    backdrop.hidden = !(open && phone.matches);
+  };
+  setOpen(!phone.matches);
+  phone.addEventListener('change', (e) => setOpen(!e.matches));
+  btn.addEventListener('click', () => setOpen(!layout.classList.contains('nav-open')));
+  backdrop.addEventListener('click', () => setOpen(false));
+  document.getElementById('toc').addEventListener('click', (e) => {
+    if (phone.matches && e.target.closest('a')) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && phone.matches && layout.classList.contains('nav-open')) { setOpen(false); btn.focus(); }
+  });
+
+  // Tables: label every cell with its column so rows can stack on phones.
+  document.querySelectorAll('table').forEach((table) => {
+    const labels = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+    if (labels.length < 2) return;
+    table.classList.add('stack');
+    table.querySelectorAll('tbody tr').forEach((tr) => {
+      [...tr.children].forEach((cell, i) => labels[i] && cell.setAttribute('data-label', labels[i]));
+    });
+  });
+
+  // Diagrams fit the page width; "Expand" opens one at full size (useful on phones).
+  const dialog = document.createElement('dialog');
+  dialog.className = 'fig-dialog';
+  dialog.innerHTML = '<div class="bar"><span id="fig-dialog-title"></span><button type="button">Close</button></div><div class="body"></div>';
+  dialog.setAttribute('aria-labelledby', 'fig-dialog-title');
+  dialog.querySelector('button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+  document.body.appendChild(dialog);
+  document.querySelectorAll('.fig-scroll').forEach((box) => {
+    const svg = box.querySelector('svg');
+    if (!svg) return;
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.className = 'fig-expand';
+    open.textContent = 'Expand';
+    const title = svg.querySelector('title')?.textContent || 'Diagram';
+    open.setAttribute('aria-label', 'Expand diagram: ' + title);
+    open.addEventListener('click', () => {
+      const copy = svg.cloneNode(true);
+      copy.removeAttribute('aria-labelledby');
+      copy.setAttribute('aria-label', title);
+      copy.style.width = svg.viewBox.baseVal.width + 'px';
+      dialog.querySelector('.body').replaceChildren(copy);
+      dialog.querySelector('#fig-dialog-title').textContent = title;
+      dialog.showModal();
+    });
+    box.appendChild(open);
+  });
+})();
+</script>
+</body>
+</html>
