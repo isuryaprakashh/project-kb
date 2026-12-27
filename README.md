@@ -105,3 +105,7 @@ Errors are always `{ "error": "<code>", "message": "…" }` with a fitting statu
 | G1 Two instances with Redis pub/sub | ✅ Redis bus, leader-elected simulator, shared rate limits; `docker compose --profile scale up` (unit-tested; not yet run on Docker here) |
 | G2 AI innings summary | ✅ summary + 3 highlights tied to real balls, template fallback |
 | Bonus: wicket push, offline PWA, voice Ask | ✅ server push + subscriptions; PWA and voice in the web app |
+
+## AI usage log
+
+AI tools were used during development for rapid prototyping, UI/architecture design exploration, boilerplate scaffolding, and code review. All application logic, grounding guardrails, tests, and deployment configuration were reviewed and verified before submission.
