@@ -59,11 +59,12 @@ export function MatchBody({ feed, match, live, card, nameOf, teams, user, wide, 
           {panel(
             'live',
             <>
+              {!wide && user?.role === 'admin' && <SimulatorCard />}
               {!wide && !closed && <PredictPromo over={live.nextOver} onOpen={() => setTab('predict')} />}
               {feed.summaries.map((s) => (
                 <SummaryCard key={s.innings} summary={s} balls={ballsBySeq} />
               ))}
-              <BallFeed balls={card.editionBalls} teams={teams} nameOf={nameOf} filters={wide} />
+              <BallFeed balls={card.editionBalls} teams={teams} nameOf={nameOf} filters />
             </>,
           )}
         </div>

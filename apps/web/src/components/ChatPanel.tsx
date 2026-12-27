@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } fro
 import type { ChatMessage, PublicUser } from '@krikbuzz/shared';
 import { ApiError, api } from '../lib/api';
 import { useCountdown } from '../lib/browser';
-import { initials } from '../lib/format';
+import { initials, plural } from '../lib/format';
 import { errorMessage, useAsync } from '../lib/useAsync';
 import { useOnMessage, useOnReconnect, type Subscribe } from '../lib/useMatchFeed';
 import { Badge } from './Badge';
@@ -63,7 +63,7 @@ export function ChatPanel({ user, subscribe, onSignIn }: { user: PublicUser | nu
   return (
     <Card title="Chat">
       <p className="chat__info">
-        {messages.length > 0 && `${new Set(messages.map((m) => m.user.id)).size} fans chatting · `}AI moderated · 5 messages / 10 s
+        {messages.length > 0 && `${plural(new Set(messages.map((m) => m.user.id)).size, 'fan')} chatting · `}AI moderated · 5 messages / 10 s
       </p>
       <Loadable result={initial} onRetry={() => void reload()}>
         {() =>
