@@ -2,7 +2,7 @@
 
 A real-time cricket match centre: live scoreboard, ball-by-ball feed with AI commentary, over predictions with a live leaderboard, fan chat with AI moderation, and "Ask the match" answered only from stored data.
 
-- **Live link:** _added after first deploy_
+- **Live link:** https://project-kb-g865.onrender.com/
 - **Developer reference** (schema, endpoints, request flow): [`docs/docs.html`](docs/docs.html)
 - **Architecture and trade-offs:** [`ARCHITECTURE.md`](ARCHITECTURE.md)
 
@@ -65,7 +65,7 @@ In production the server refuses to start if a required value is missing or stil
 
 ## Test logins
 
-_Added with the first deploy: seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD`. Fans can sign up in the app._
+Admin account is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD` (not committed to git). Fans can sign up directly in the app.
 
 ## API contract
 
@@ -101,7 +101,7 @@ Errors are always `{ "error": "<code>", "message": "…" }` with a fitting statu
 | M4 Predictions and live leaderboard | ✅ locked at the over's first ball, one per fan per over, scored 10 / 3, live leaderboard |
 | M5 Fan chat, rate limit, AI moderation | ✅ 5 msgs / 10 s (429), word list + LLM moderation (422) |
 | M6 AI commentary and Ask the match | ✅ AI line per ball after the template line (never blocks), Ask grounded on a computed facts sheet; every number checked |
-| M7 Responsive, accessible UI with loading / empty / error states | 🟡 shell, sign-in and match centre |
+| M7 Responsive, accessible UI with loading / empty / error states | ✅ shell, sign-in, match centre, mobile filters & admin controls, clear validation errors |
 | G1 Two instances with Redis pub/sub | ✅ Redis bus, leader-elected simulator, shared rate limits; `docker compose --profile scale up` (unit-tested; not yet run on Docker here) |
 | G2 AI innings summary | ✅ summary + 3 highlights tied to real balls, template fallback |
 | Bonus: wicket push, offline PWA, voice Ask | ✅ server push + subscriptions; PWA and voice in the web app |
