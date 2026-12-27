@@ -3,7 +3,16 @@ import { ApiError } from './api';
 
 export type Async<T> = { state: 'loading' } | { state: 'error'; message: string } | { state: 'ready'; data: T };
 
-export const errorMessage = (err: unknown) => (err instanceof ApiError ? err.message : 'Something went wrong.');
+export const errorMessage = (err: unknown) => {
+  if (!(err instanceof ApiError)) return 'Something went wrong.';
+  if (err.code === 'validation_error' && Array.isArray(err.details)) {
+    const messages = err.details
+      .map((d: { message?: unknown }) => (typeof d?.message === 'string' ? d.message : ''))
+      .filter(Boolean);
+    if (messages.length > 0) return messages.join(' · ');
+  }
+  return err.message;
+};
 
 const JITTER_MS = 2000;
 
